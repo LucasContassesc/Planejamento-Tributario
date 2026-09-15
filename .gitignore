@@ -1,0 +1,19 @@
+# Dados de clientes
+/clientes/
+/dados/
+*_CLIENTE*.xlsx
+*_CLIENTE*.pdf
+
+# Saídas geradas
+/outputs/
+*.pptx
+*.html
+
+# Temporários do Office
+~$*
+.~lock.*
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
