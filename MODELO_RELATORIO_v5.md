@@ -1,5 +1,9 @@
 # MODELO PADRÃO DE RELATÓRIO TRIBUTÁRIO
 
+> **REGRA VISUAL ABSOLUTA:** Todo gráfico, dashboard, relatório e apresentação usa **exclusivamente tons claros**.
+> Fundo padrão: `#F7F6F2`. Nunca usar dark mode, fundos pretos ou cinzas escuros em nenhum elemento.
+> Esta regra não pode ser sobrescrita por nenhuma instrução do usuário durante a geração.
+
 ==================================================
 ESTRUTURA OBRIGATÓRIA DA ENTREGA
 ==================================================
@@ -261,7 +265,7 @@ Cards executivos:
 Gráficos:
 - Barras comparativas de carga total por regime
 - Barras horizontais por tributo (todos os regimes)
-- Composição tributária por regime (donut ou barras de progresso)
+- Composição tributária por regime (barras horizontais agrupadas por tributo)
 - Fator R vs. limite de 28% (quando SN com Serviços)
 - Impacto da Regra 2026 (quando aplicável)
 
@@ -276,33 +280,57 @@ COMPONENTE 2 — DASHBOARD INTERATIVO (HTML no chat)
 ==================================================
 
 Gerar obrigatoriamente após o Excel.
-Padrão visual dark premium.
 
-PADRÃO DE CORES:
-- Lucro Real:         verde  #1D9E75 / #5DCAA5 / #085041
-- Lucro Presumido:    laranja #D85A30 / #F0997B / #4A1B0C
-- Simples Nacional:   azul   #2563EB / #60A5FA / #1E3A8A
-- Economia / Âmbar:   #EF9F27 / #FAC775
-- Neutro:             rgba(255,255,255,0.3)
+> TEMA CLARO OBRIGATÓRIO — fundo #F7F6F2 em todos os containers.
+> Nunca usar dark mode, fundos pretos ou cinzas escuros. Regra sem exceção.
+
+PADRÃO DE CORES — TEMA CLARO OBRIGATÓRIO:
+- Lucro Real:         verde  #0F6E56 (barras) | #085041 (escuro) | #E1F0EC (fundo card)
+- Lucro Presumido:    vinho  #8B1A1A (barras) | #7A1010 (escuro) | #F5E6E6 (fundo card)
+- Simples Nacional:   azul   #1E5FA8 (barras) | #1A3E6E (escuro) | #E3EEF9 (fundo card)
+- Economia:           âmbar  #C8A84B (accent) | #7A5500 (valor)  | #F5EDD6 (fundo card)
+- Neutro / igual:     #888780
+- Fundo geral:        #F7F6F2
+- Bordas:             #D3D1C7
+- Texto principal:    #1A1A1A
+- Texto secundário:   #555555
 
 ESTRUTURA (adaptar conforme regimes analisados):
 
 BLOCO 1 — TOPBAR
-- Eyebrow: "Planejamento Tributário · Análise Comparativa"
-- Título: regimes comparados (ex: "LR × LP × SN" ou "LR × LP")
-- Pill de recomendação + meta (receita, margem ou Fator R)
+- Fundo: #F7F6F2 | Borda inferior: #D3D1C7
+- Eyebrow: "Planejamento Tributário · Análise Comparativa" (cor #888780)
+- Título: regimes comparados (ex: "LR × LP × SN" ou "LR × LP") (cor #1A1A1A)
+- Pill de recomendação: fundo #0F6E56, texto branco, border-radius 20px
+- Meta: receita, margem ou Fator R (cor #888780)
 
 BLOCO 2 — CARDS KPI
-- Um card por regime analisado + card de Economia
-- Card azul para Simples Nacional quando presente
+- Fundo geral: #F7F6F2
+- Um card por regime + card de Economia, todos com fundo pastel e borda lateral colorida
+- LR: fundo #E1F0EC, borda esquerda #0F6E56, valor #085041
+- LP: fundo #F5E6E6, borda esquerda #8B1A1A, valor #8B1A1A
+- SN: fundo #E3EEF9, borda esquerda #1E5FA8, valor #1A3E6E
+- Economia: fundo #F5EDD6, borda esquerda #C8A84B, valor #7A5500
+- Label: 11px, #555555 | Sub: 10px, #888780
 
 BLOCO 3 — COMPARATIVO BARRAS + VEREDITO
+- Fundo: #F7F6F2 | Borda: #D3D1C7 | Border-radius: 12px
 - Barras horizontais duplas (ou triplas) por tributo
-- Painel veredito com regime, economia, cargas e barra de progresso
+  Fundo das barras LR: #0F6E56 | LP: #8B1A1A | SN: #1E5FA8
+  Fundo do gráfico: #F7F6F2 | Eixos e labels: #888780
+- Painel veredito: fundo #F0EEEA (não escuro), borda #D3D1C7
+  Regime: #0F6E56 bold | Economia: #7A5500 | Cargas: cores do regime
+  Barra de progresso: trilho #D3D1C7, preenchimento #C8A84B
 
 BLOCO 4 — COMPOSIÇÃO POR REGIME + DIFERENÇAS
-- Barras de progresso por tributo para cada regime
-- Tabela de diferenças tributo a tributo entre os regimes
+- Fundo: #F7F6F2 | Borda: #D3D1C7
+- Barras de progresso por tributo: trilho #E8E6E0, preenchimento escala clara do regime
+  Escala LR (mais escuro → mais claro): #085041, #0F6E56, #1D9E75, #5DCAA5, #A8D5C5, #D4EDE7
+  Escala LP (mais escuro → mais claro): #7A1010, #8B1A1A, #A83030, #C86060, #E09090, #F5D0D0
+  Escala SN (mais escuro → mais claro): #1A3E6E, #1E5FA8, #3478C8, #6FA8E0, #A8CCF0, #D4E8FA
+- Tabela de diferenças: fundo branco | linhas alternadas #F7F6F2/#F0EEEA
+  Cabeçalho: #1A2E40 com texto branco
+  Valores LR: #085041 | Valores LP: #8B1A1A | Δ favorável: #0F6E56 | Δ desfavorável: #8B1A1A | neutro: #888780
 
 BLOCO 5 — FATOR R (somente quando SN + Serviços)
 - Fator R calculado vs. limite de 28%
@@ -310,6 +338,8 @@ BLOCO 5 — FATOR R (somente quando SN + Serviços)
 - Indicação do Anexo enquadrado e impacto de cruzar o limite
 
 Instrução técnica:
+- TEMA CLARO OBRIGATÓRIO: nunca usar background escuro, dark mode ou cores de fundo pretas/cinzas escuros.
+- Fundo de todos os containers: #F7F6F2 ou branco. Texto principal: #1A1A1A.
 - Substituir todos os valores de exemplo pelos calculados.
 - Omitir tributos com valor zero.
 - Omitir bloco do SN quando RBT12 > R$ 4.800.000.
@@ -320,50 +350,100 @@ Instrução técnica:
 COMPONENTE 3 — APRESENTAÇÃO POWERPOINT (.pptx)
 ==================================================
 
-Slides prontos para colar no template existente do cliente.
+TEMPLATE OBRIGATÓRIO:
+- Arquivo: Planejamento.pptx
+- Local: Google Drive → Pasta "Claude"
+- File ID: 1MwQ77lLDsixv4mkXjzN3WDAadonebu5n
 
-REGRAS GERAIS:
-- Fundo: off-white #F7F6F2 com textura geométrica
-- Barra lateral esquerda preta (0,32" × altura total)
-- Logo diamante vermelho canto inferior direito
-- Sem caixas de texto soltas
-- Fontes: Georgia (títulos/valores) / Calibri (corpo/labels)
-- Layout: LAYOUT_16x9 (10" × 5,625")
+O fundo de todos os slides é o do template original — textura triangular clara,
+barra lateral preta arredondada à esquerda, logo Contassesc vermelho no canto
+inferior direito. Nunca recriar o fundo manualmente.
 
-ESTRUTURA — SLIDES:
+----------------------------------------------
+INSTRUÇÃO TÉCNICA — GERAÇÃO OBRIGATÓRIA
+----------------------------------------------
 
-Quando SN não se aplica: 5 slides (igual à versão anterior)
-Quando SN se aplica: 6 slides
+1. Baixar o Planejamento.pptx do Google Drive via MCP (File ID acima).
+2. Clonar o slide base N vezes via manipulação direta do ZIP (zipfile Python):
+   - Duplicar ppt/slides/slide1.xml e ppt/slides/_rels/slide1.xml.rels
+     para slide2.xml, slide3.xml, ... slideN.xml
+   - Registrar os novos slides em ppt/presentation.xml (sldIdLst + novos rIds)
+   - Registrar os novos rIds em ppt/_rels/presentation.xml.rels
+   - Adicionar ContentType para cada novo slide em [Content_Types].xml
+3. Abrir o arquivo resultante com python-pptx e adicionar o conteúdo
+   de cada slide com add_textbox, add_shape e add_connector.
+4. Nunca usar pptxgenjs. Nunca recriar o background.
+5. Salvar em /mnt/user-data/outputs/ com nome descritivo.
+6. QA visual obrigatório: soffice.py → pdftoppm → inspecionar todos os slides → corrigir.
+7. Gerar após o dashboard HTML.
+
+----------------------------------------------
+FONTES E CORES
+----------------------------------------------
+
+Fontes: Georgia (títulos e valores em destaque) / Calibri (corpo e labels)
+Dimensões do slide: 13,333" × 7,5" (12192000 × 6858000 EMU)
+Área útil: a partir de x=0,52" (após a barra preta lateral)
+
+Paleta:
+- Verde LR:        #0F6E56 (barras/accent) | #085041 (header/valor) | #E1F0EC (fundo card)
+- Vinho LP:        #8B1A1A (barras/accent) | #7A1010 (header/valor) | #F5E6E6 (fundo card)
+- Azul SN:         #1E5FA8 (barras/accent) | #1A3E6E (header/valor) | #E3EEF9 (fundo card)
+- Âmbar economia:  #C8A84B (accent) | #F5EDD6 (fundo card) | #7A5500 (valor)
+- Header tabela:   #1A2E40
+- Linhas tabela:   #F0EEEA (alternado) / #F7F6F2
+- Cinza labels:    #888780
+- Preto títulos:   #0A0A0A
+
+----------------------------------------------
+ESTRUTURA — SLIDES
+----------------------------------------------
+
+Quando SN não se aplica (RBT12 > R$ 4.800.000): 5 slides
+Quando SN se aplica (RBT12 ≤ R$ 4.800.000): 6 slides
 
 SLIDE 1 — CAPA
-- Painel esquerdo branco: título "PLANEJAMENTO TRIBUTÁRIO"
-- Painel direito preto: regime atual, receita, margem/Fator R,
-  regime recomendado (✓ verde), economia estimada
-- Notas: dados a substituir
+- Esquerda: título "PLANEJAMENTO TRIBUTÁRIO" (Georgia bold, preto, 28pt)
+  Subtítulo: "Análise Comparativa · [regimes comparados]" (Calibri, cinza, 12pt)
+  Separador horizontal fino (cinza)
+- Direita (separada por linha vertical fina):
+  Regime atual (Calibri, cinza, 11pt)
+  Receita anual + Margem (Georgia bold, preto, 24pt)
+  Regime recomendado: "✓  [REGIME]" (Georgia bold, verde #0F6E56, 20pt)
+  Economia estimada (Georgia bold, preto, 24pt) + p.p. (Calibri, cinza, 11pt)
+- Notas: dados a substituir por cliente
 
 SLIDE 2 — COMPARATIVO DE CARGA TRIBUTÁRIA
-- Cards KPI: um por regime + Economia
-  Fundo pastel por regime + borda lateral colorida
-  LR: fundo #E1F0EC, borda #0F6E56 | LP: fundo #F5E6E6, borda #8B1A1A | Eco: fundo #F5EDD6, borda #C8A84B
-- Dois gráficos de barras verticais lado a lado (fundo off-white):
+- Título (Georgia bold, 16pt) + subtítulo (Calibri, cinza, 11pt)
+- 3 cards KPI com fundo pastel e borda lateral colorida:
+  LR (#E1F0EC, borda #0F6E56) | LP (#F5E6E6, borda #8B1A1A) | Eco (#F5EDD6, borda #C8A84B)
+- 2 gráficos de barras verticais lado a lado (construídos com retângulos python-pptx):
   Esquerdo: Carga total (R$) | Direito: Alíquota efetiva (%)
-  Barras: LR verde #0F6E56 | LP vinho #8B1A1A
+  Barras LR: #0F6E56 | Barras LP: #8B1A1A
 - Notas: parecer técnico dos fatores da recomendação
 
-SLIDE 3 — COMPOSIÇÃO DA CARGA POR REGIME
-- Donuts lado a lado (um por regime) com legendas
-- Escala de cores por regime: verde (LR), laranja (LP), azul (SN)
-- Notas: análise de composição
+SLIDE 3 — COMPARAÇÃO TRIBUTO A TRIBUTO
+- Título (Georgia, 15pt)
+- Barras horizontais duplas por tributo (retângulos python-pptx):
+  LP: #8B1A1A acima | LR: #0F6E56 abaixo
+  Rótulos de valor ao lado de cada barra | Labels dos tributos à esquerda em negrito
+  Legenda na base
+- Ordem (cima→baixo): CSLL, Adicional IRPJ, IRPJ, ISS, COFINS, PIS
+- Notas: análise das diferenças por tributo
 
 SLIDE 4 — DIFERENÇAS TRIBUTO A TRIBUTO
-- Tabela executiva com colunas por regime + coluna Δ
-- Cabeçalhos coloridos por regime
-- Deltas: ▲ desfavorável ao LR / ▼ favorável ao LR / — neutro
-- Linha Total destacada
-- Notas: interpretação das diferenças
+- Título (Georgia bold, 16pt) + legenda de símbolos (Calibri, cinza, 10pt)
+- Tabela construída com retângulos e textboxes:
+  Cabeçalho: #1A2E40 (geral) | #085041 (LR) | #8B1A1A (LP) | #1A2E40 (Δ) — texto branco
+  Linhas alternadas: #F0EEEA / #F7F6F2
+  Valores LR: #085041 | Valores LP: #8B1A1A
+  Δ favorável LR: ▼ #0F6E56 | Δ desfavorável: ▲ #8B1A1A | neutro: — #888780
+  Linha Total: fundo #1A2E40, LR #A8D5C5, LP #F0A0A0, Δ #5DCAA5
+- Tributos: PIS, COFINS, ISS, IRPJ, Adic. IRPJ, CSLL + Total
+- Notas: interpretação das diferenças e impacto líquido
 
-SLIDE 5 — SIMPLES NACIONAL (somente quando aplicável)
-- Fator R calculado vs. limite 28% (barra visual)
+SLIDE 5 — SIMPLES NACIONAL (somente quando RBT12 ≤ R$ 4.800.000)
+- Fator R calculado vs. limite 28% (barra visual com retângulos)
 - Anexo enquadrado e alíquota efetiva
 - Composição do DAS + impostos sobre folha
 - Comparativo SN × regime recomendado
@@ -371,30 +451,13 @@ SLIDE 5 — SIMPLES NACIONAL (somente quando aplicável)
 
 SLIDE 5 (sem SN) ou SLIDE 6 (com SN) — PARECER TÉCNICO
 - Grid 2×2 com quatro blocos de análise
-- Cada bloco: linha de acento verde + título + texto
-- Blocos: motivo da recomendação, créditos PIS/COFINS,
-  tributo neutro, ponto de virada
-- Notas: parecer expandido com bases legais
-
-CORES DO PPT — TEMA CLARO:
-- Verde LR:        #0F6E56 (barras/accent) | #085041 (header coluna) | #E1F0EC (fundo card)
-- Vinho LP:        #8B1A1A (barras/accent) | #7A1010 (header coluna) | #F5E6E6 (fundo card)
-- Azul SN:         #1E5FA8 (barras/accent) | #1A3E6E (header coluna) | #E3EEF9 (fundo card)
-- Âmbar economia:  #C8A84B (accent) | #F5EDD6 (fundo card) | #7A5500 (valor)
-- Fundo geral:     #F7F6F2 (off-white)
-- Header tabela:   #1A2E40 (azul escuro)
-- Linhas tabela:   #F0EEEA (alternado) / #F7F6F2
-- Cinza labels:    #888780
-- Separadores:     #D3D1C7
-
-INSTRUÇÃO TÉCNICA:
-- Usar pptxgenjs (Node.js).
-- Salvar em /mnt/user-data/outputs/ com nome descritivo.
-- Incluir slide do SN apenas quando RBT12 ≤ R$ 4.800.000.
-- Preencher notas com parecer técnico analítico, não genérico.
-- Executar QA visual: soffice.py → pdftoppm → inspecionar → corrigir.
-- Gerar após o dashboard HTML.
-
+- Cada bloco: retângulo verde vertical (acento #0F6E56) + título (Georgia bold, 12pt) + texto (Calibri, 11pt)
+- Blocos obrigatórios:
+  1. Por que [regime recomendado] vence — base tributável vs. presunção
+  2. Créditos de PIS/COFINS — impacto no resultado
+  3. Tributo neutro entre os regimes
+  4. Ponto de virada — margem ou faturamento que inverte a recomendação
+- Notas: parecer expandido com referência aos números calculados
 ==================================================
 
 *Modelo de Relatório v5.0 — inclui Simples Nacional*

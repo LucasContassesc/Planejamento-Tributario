@@ -55,7 +55,7 @@ Alíquotas de crédito: PIS 1,65% / COFINS 7,60%
 | Energia (custos) | Valor − ICMS | Valor × alíq. informada |
 | Compra Merc | Valor | Valor × alíq. informada |
 | Fretes Merc | Valor − ICMS | Valor × alíq. informada |
-| Compra Combustível | Valor | (Valor / 6) × 1,17 |
+| Compra Combustível | Valor | (Valor / 6) × 1,17 ¹ |
 | Uso e Consumo | Valor | 0 |
 | Serviços (custo) | Valor | 0 |
 | Bonificações | Valor | Valor × alíq. informada |
@@ -67,6 +67,10 @@ PIS Líquido    = PIS Débito    − Σ Créditos PIS
 COFINS Líquido = COFINS Débito − Σ Créditos COFINS
 ```
 
+> ¹ Crédito ICMS sobre combustível: aplicável apenas a empresas com
+> débito de ICMS sobre saídas (comércio e indústria). Não aplicar
+> para prestadores de serviços tributados exclusivamente pelo ISS.
+
 ### 3. ICMS e IPI — Lucro Real
 
 ```
@@ -76,7 +80,7 @@ IPI Líquido  = IPI Débito  − IPI Crédito
 
 Regras especiais:
 - Compra MP Importada: crédito ICMS = Valor × 4%
-- Compra Combustível: crédito ICMS = (Valor / 6) × 1,17
+- Compra Combustível: crédito ICMS = (Valor / 6) × 1,17 — somente quando a empresa tem débito de ICMS (comércio/indústria). Prestador de serviços sujeito exclusivamente ao ISS não tem débito de ICMS e não aproveita esse crédito.
 - Serviços, Uso e Consumo: sem crédito de ICMS
 
 ### 4. ISS — Lucro Real
@@ -92,10 +96,18 @@ ISS = Receita de Serviços × Alíquota ISS informada
 Lucro Tributável = Receita Total − Custos Dedutíveis − Despesas Dedutíveis
 ```
 
+> Custos e Despesas Dedutíveis já devem incluir PIS/COFINS, ISS,
+> encargos sobre folha e demais despesas operacionais escrituradas.
+> O Lucro Tributável é o resultado contábil antes do IRPJ e da CSLL,
+> não a receita bruta deduzida apenas de CMV.
+
 **Margem informada:**
 ```
 Lucro Tributável = Receita Total × Margem (%)
 ```
+
+> A margem informada deve refletir o resultado após todos os custos
+> e despesas operacionais, inclusive PIS/COFINS, ISS e encargos.
 
 Se Lucro Tributável ≤ 0: não calcular IRPJ, Adicional e CSLL.
 
@@ -115,7 +127,11 @@ Limites do Adicional:
 ### 7. Encargos e Total — Lucro Real
 
 ```
-Encargos = Folha × 28,8%
+Encargos sobre Folha  = Folha de Salários × 28,8%
+CPP sobre Pró-labore  = Pró-labore × 20%
+INSS Empregado (desc.) = retido na fonte — não compõe o custo patronal
+
+Total Encargos = Encargos sobre Folha + CPP sobre Pró-labore
 
 Total Lucro Real =
     PIS Líquido
@@ -126,7 +142,7 @@ Total Lucro Real =
   + IRPJ
   + Adicional IRPJ
   + CSLL
-  + Encargos
+  + Total Encargos
   + CPRB
 ```
 
@@ -137,9 +153,18 @@ Total Lucro Real =
 ### 1. PIS e COFINS
 
 ```
-PIS    = Receita Total × 0,65%
-COFINS = Receita Total × 3,00%
+PIS    = Receita Bruta Operacional × 0,65%
+COFINS = Receita Bruta Operacional × 3,00%
 ```
+
+> No regime cumulativo (Lucro Presumido), a base de PIS/COFINS é a
+> receita bruta operacional — Vendas + Serviços + Aluguéis.
+> Receita financeira não integra essa base (art. 3º, Lei 9.718/98,
+> com a redação anterior à Lei 12.973/2014, aplicável ao cumulativo).
+> Receita financeira de PJ optante pelo LP: tributada separadamente
+> por alíquotas próprias (PIS 0,65% / COFINS 4%) quando houver
+> obrigação específica; confirmar com o usuário se há rendimentos
+> financeiros relevantes antes de incluir ou excluir da base.
 
 Sem créditos.
 
@@ -196,7 +221,10 @@ CSLL      = Base CSLL × 9%
 ### 5. Encargos e Total — Lucro Presumido
 
 ```
-Encargos = Folha × 28,8%
+Encargos sobre Folha  = Folha de Salários × 28,8%
+CPP sobre Pró-labore  = Pró-labore × 20%
+
+Total Encargos = Encargos sobre Folha + CPP sobre Pró-labore
 
 Total Lucro Presumido =
     PIS
@@ -207,7 +235,7 @@ Total Lucro Presumido =
   + IRPJ
   + Adicional IRPJ
   + CSLL
-  + Encargos
+  + Total Encargos
   + CPRB
 ```
 
@@ -483,8 +511,8 @@ Quando comparando SN × Lucro Presumido, usar as seguintes alíquotas no LP:
 | Tributo | Alíquota | Base |
 |---------|---------|------|
 | ISS | Informada (2% a 5%) | Receita de Serviços |
-| PIS | 0,65% | Receita Total |
-| COFINS | 3,00% | Receita Total |
+| PIS | 0,65% | Receita Bruta Operacional |
+| COFINS | 3,00% | Receita Bruta Operacional |
 
 **IRPJ sobre receita:**
 
@@ -604,5 +632,5 @@ Antes de calcular, confirmar:
 
 ---
 
-*Manual de Cálculo v4.0 — integra Lucro Real, Lucro Presumido e Simples Nacional*
-*Extraído das planilhas do usuário*
+*Manual de Cálculo v4.1 — integra Lucro Real, Lucro Presumido e Simples Nacional*
+*Correções: lucro tributável, CPP pró-labore, base PIS/COFINS LP, crédito ICMS combustível*
