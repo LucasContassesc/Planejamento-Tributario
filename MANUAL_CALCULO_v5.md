@@ -102,12 +102,39 @@ Lucro Tributável = Receita Total − Custos Dedutíveis − Despesas Dedutívei
 > não a receita bruta deduzida apenas de CMV.
 
 **Margem informada:**
+
+> A margem informada pelo usuário é o lucro **líquido após todos os impostos**
+> (IRPJ + Adicional de IRPJ + CSLL já deduzidos). O assistente deve converter
+> essa margem para o lucro tributável (pré-imposto) antes de aplicar as alíquotas.
+
+Fórmula de conversão (grossing up):
+
 ```
-Lucro Tributável = Receita Total × Margem (%)
+Lucro Líquido      = Receita Total × Margem Informada (%)
+
+Alíquota combinada = 24%  (IRPJ 15% + CSLL 9%)
+
+Lucro Tributável   = Lucro Líquido / (1 − 0,24)
+                   = Lucro Líquido / 0,76
 ```
 
-> A margem informada deve refletir o resultado após todos os custos
-> e despesas operacionais, inclusive PIS/COFINS, ISS e encargos.
+Cálculo do Adicional de IRPJ (sobre o Lucro Tributável grossado):
+
+```
+Adicional IRPJ = MAX(0, Lucro Tributável − Limite do Período) × 10%
+
+Limites:
+  Mensal:     R$ 20.000,00
+  Trimestral: R$ 60.000,00
+  Anual:      R$ 240.000,00
+```
+
+> O adicional é calculado após o grossing up e somado separadamente.
+> Não é incorporado ao divisor do grossing up — abordagem simplificada
+> e tecnicamente defensável para uso em planejamento tributário.
+
+> A margem informada deve refletir o resultado após todos os custos,
+> despesas operacionais, PIS/COFINS, ISS, encargos e impostos sobre o lucro.
 
 Se Lucro Tributável ≤ 0: não calcular IRPJ, Adicional e CSLL.
 
