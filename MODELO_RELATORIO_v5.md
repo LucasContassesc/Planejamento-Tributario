@@ -284,6 +284,55 @@ Gerar obrigatoriamente após o Excel.
 > TEMA CLARO OBRIGATÓRIO — fundo #F7F6F2 em todos os containers.
 > Nunca usar dark mode, fundos pretos ou cinzas escuros. Regra sem exceção.
 
+TIPOGRAFIA — PADRÃO OBRIGATÓRIO:
+
+Fontes:
+- Títulos e valores em destaque: Lora (serif)
+- Corpo, labels e navegação: IBM Plex Sans
+- Números, moeda e código: IBM Plex Mono
+- Google Fonts import:
+  https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap
+- Variáveis CSS:
+  --serif: "Lora", Georgia, serif
+  --sans:  "IBM Plex Sans", -apple-system, sans-serif
+  --mono:  "IBM Plex Mono", monospace
+
+Tamanhos definitivos por elemento:
+- body base:                   16px / line-height 1.6
+- H1 título principal:         clamp(28px, 4vw, 40px) / Lora bold
+- H2 título de aba/seção:      24px / Lora
+- h3.sec (seção interna):      13px uppercase / IBM Plex Sans bold / cor --ink / borda inferior 1.5px
+- Eyebrow (nav, cabeçalho):    12px uppercase / letter-spacing 0.12em
+- KPI label (h3 interno):      13px uppercase / IBM Plex Sans 700 / cor --ink
+- KPI valor principal (.v):    36px / Lora bold 700
+- KPI subtítulo (.f):          15px / IBM Plex Sans 500 / cor --ink
+- Pill (.pill):                14px / padding 6px 14px
+- Tag (.tag):                  13px / padding 3px 11px
+- Painel lateral h4 (.ver h4): 22px / Lora / cor do regime
+- Painel lateral texto (.ver p):15px / line-height 1.65 / cor --ink
+- Painel lateral dl:           14px
+- Notas h4 (.note h4):         18px / Lora
+- Notas texto (.note p):       15px / line-height 1.65 / cor --ink
+- Label barras horizontais:    15px / IBM Plex Sans 500 / cor --ink
+- Valor barras horizontais:    14px mono / bold 15px para o número principal
+- Label timeline:              14px / cor --ink-2
+- Valor timeline (sobre barra):13px mono bold / texto branco
+- Vendas por estado:           15px / mono 14px bold
+- Tabela corpo (td):           15px / padding 12px 16px
+- Tabela cabeçalho (th):       12px uppercase bold / cor --ink-2
+- Gráfico mensal (gc b):       13px mono bold
+- Gráfico mensal (gc span):    13px / cor --ink-2
+- Legenda (leg):               14px / cor --ink
+- Subtexto (.mini):            14px / cor --ink-2
+- Rodapé (footer):             14px / cor --ink-2
+- Nunca usar fonte abaixo de 12px em nenhum elemento visível
+
+Cores de texto — regra geral:
+- Texto principal:   --ink     (#24211F ou equivalente escuro)
+- Texto secundário:  --ink-2   (cinza escuro — apenas para contexto, nunca para dado principal)
+- Texto de apoio:    --muted   (apenas para rodapé, mini e legenda de eixo)
+- Proibido usar --muted em labels de KPI, barras, tabelas ou notas
+
 PADRÃO DE CORES — TEMA CLARO OBRIGATÓRIO:
 - Lucro Real:         verde  #0F6E56 (barras) | #085041 (escuro) | #E1F0EC (fundo card)
 - Lucro Presumido:    vinho  #8B1A1A (barras) | #7A1010 (escuro) | #F5E6E6 (fundo card)
