@@ -371,6 +371,53 @@ BLOCO 3 — COMPARATIVO BARRAS + VEREDITO
   Regime: #0F6E56 bold | Economia: #7A5500 | Cargas: cores do regime
   Barra de progresso: trilho #D3D1C7, preenchimento #C8A84B
 
+ESTRUTURA OBRIGATÓRIA DAS BARRAS COMPARATIVAS — REGRAS ANTI-CORTE:
+
+O valor em R$ nunca pode ser cortado, sobreposto ou empurrado para fora do
+container. A barra e o valor ocupam colunas distintas do grid, nunca a mesma
+linha de flex.
+
+Grid da linha de tributo (3 colunas):
+```
+.cmp-row   { display:grid; grid-template-columns:minmax(150px,20%) 1fr auto;
+             gap:8px 14px; align-items:center; padding:12px 0;
+             border-bottom:1px solid #E8E6E0 }
+.cmp-label { font-size:15px; color:#1A1A1A; font-weight:500 }
+.cmp-track { min-width:0 }                     /* coluna elástica — só a barra */
+.cmp-bar   { height:16px; border-radius:3px; display:block; min-width:6px;
+             max-width:100% }
+.cmp-val   { font-family:var(--mono); font-size:15px; font-weight:700;
+             color:#1A1A1A; white-space:nowrap; text-align:right }
+```
+
+Regras de escala:
+- A largura da barra é percentual do MAIOR valor do bloco inteiro, nunca do
+  maior valor da linha.
+- A barra preenche apenas a coluna `1fr`. A coluna `auto` do valor fica fora
+  do cálculo de escala — por isso o valor nunca é empurrado para fora.
+- Barra de 100% ocupa a coluna elástica inteira e o valor permanece visível
+  à direita.
+
+Regimes agrupados por tributo:
+- Cada tributo é um grupo com uma linha por regime analisado.
+- Ordem fixa dentro do grupo: Simples Nacional, Lucro Presumido, Lucro Real.
+- O rótulo do tributo aparece uma única vez, alinhado verticalmente ao centro
+  do grupo (`grid-row:span N` na coluna do label).
+- Espaçamento entre grupos: 18px. Entre linhas do mesmo grupo: 4px.
+- Separador (`border-bottom`) apenas entre grupos, nunca entre regimes do
+  mesmo tributo.
+
+Regime sem valor no tributo:
+- Renderizar `—` na coluna do valor, na cor #888780.
+- Deixar a coluna da barra vazia, sem elemento visível.
+- Nunca omitir a linha — a ausência precisa ocupar a mesma posição do grid,
+  senão os regimes desalinham entre os grupos.
+
+Legenda obrigatória:
+- Posicionada no topo do bloco, antes da primeira linha de tributo.
+- Um item por regime: quadrado de 12px com a cor do regime + nome em 14px.
+- Sem legenda, as cores das barras não são identificáveis.
+
 BLOCO 4 — COMPOSIÇÃO POR REGIME + DIFERENÇAS
 - Fundo: #F7F6F2 | Borda: #D3D1C7
 - Barras de progresso por tributo: trilho #E8E6E0, preenchimento escala clara do regime
@@ -385,6 +432,22 @@ BLOCO 5 — FATOR R (somente quando SN + Serviços)
 - Fator R calculado vs. limite de 28%
 - Barra visual mostrando posição do Fator R
 - Indicação do Anexo enquadrado e impacto de cruzar o limite
+
+CHECAGEM VISUAL OBRIGATÓRIA ANTES DE ENTREGAR O DASHBOARD:
+
+Percorrer a lista inteira. Qualquer item reprovado exige correção e nova
+checagem — não entregar com pendência.
+
+1. Nenhum valor em R$ cortado, truncado ou sobreposto por outro elemento
+2. Nenhuma barra invadindo a coluna do valor
+3. Toda barra com mais de 90% de largura ainda exibe o valor completo
+4. Legenda de cores presente em todo bloco com mais de um regime
+5. Rótulos de tributo alinhados ao centro do grupo de barras
+6. Regimes sem valor exibem `—` na posição correta do grid
+7. Cards de KPI com altura uniforme na mesma linha
+8. Nenhum texto encostando na borda do card (padding mínimo 22px)
+9. Nenhuma fonte abaixo de 12px
+10. Nenhum texto em `--muted` fora de rodapé, legenda de eixo e subtexto
 
 Instrução técnica:
 - TEMA CLARO OBRIGATÓRIO: nunca usar background escuro, dark mode ou cores de fundo pretas/cinzas escuros.
