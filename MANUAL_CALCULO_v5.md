@@ -155,10 +155,9 @@ Limites do Adicional:
 
 ```
 Encargos sobre Folha  = Folha de Salários × 28,8%
-CPP sobre Pró-labore  = Pró-labore × 20%
 INSS Empregado (desc.) = retido na fonte — não compõe o custo patronal
 
-Total Encargos = Encargos sobre Folha + CPP sobre Pró-labore
+Total Encargos = Encargos sobre Folha
 
 Total Lucro Real =
     PIS Líquido
@@ -172,6 +171,16 @@ Total Lucro Real =
   + Total Encargos
   + CPRB
 ```
+
+> **Pró-labore no regime normal.** Não apurar CPP patronal sobre pró-labore no
+> Lucro Real nem no Lucro Presumido. A premissa do modelo é que o regime normal
+> não exige pró-labore — a remuneração do sócio ocorre por distribuição de
+> lucros. Os encargos patronais incidem exclusivamente sobre a folha de
+> salários de empregados.
+>
+> Se o usuário informar pró-labore efetivamente pago no regime normal, registrar
+> em ressalva que o encargo patronal correspondente ficou fora da apuração por
+> decisão de modelagem.
 
 ---
 
@@ -249,9 +258,8 @@ CSLL      = Base CSLL × 9%
 
 ```
 Encargos sobre Folha  = Folha de Salários × 28,8%
-CPP sobre Pró-labore  = Pró-labore × 20%
 
-Total Encargos = Encargos sobre Folha + CPP sobre Pró-labore
+Total Encargos = Encargos sobre Folha
 
 Total Lucro Presumido =
     PIS
@@ -265,6 +273,9 @@ Total Lucro Presumido =
   + Total Encargos
   + CPRB
 ```
+
+> **Pró-labore no Lucro Presumido.** Mesma regra do Lucro Real: sem CPP patronal
+> sobre pró-labore. Encargos apenas sobre a folha de salários de empregados.
 
 ### 6. Regra 2026 — Majoração da Presunção
 
@@ -660,4 +671,5 @@ Antes de calcular, confirmar:
 ---
 
 *Manual de Cálculo v4.1 — integra Lucro Real, Lucro Presumido e Simples Nacional*
-*Correções: lucro tributável, CPP pró-labore, base PIS/COFINS LP, crédito ICMS combustível*
+*Correções: lucro tributável, base PIS/COFINS LP, crédito ICMS combustível*
+*Sem CPP patronal sobre pró-labore no Lucro Real e no Lucro Presumido*
