@@ -56,6 +56,30 @@ Mensagem padrão ao iniciar o planejamento:
   - Aplicar variantes (sem ICMS, monofásico, exportação) quando informadas pelo usuário.
 - Aplicar retenções e antecipações apenas quando informadas.
 
+### Legislação da Reforma Tributária
+
+- Local: Meu Drive > Claude > Planejamento Tributário > Reforma Tributária
+  (ID da pasta: 1I13J2s__imkReTUIjVTxn9U8_IogUhIT).
+- Conteúdo: 18 arquivos .md com prefixo "Reforma" — `Reforma_00_Indice.md`,
+  12 arquivos `Reforma_LC214_*` e 5 arquivos `Reforma_LC227_*`.
+- Ponto de entrada: `Reforma_00_Indice.md` (File ID: 1t0f8U_37a3pORl6uNgeYP5a8I_LCFKyF).
+  Os demais arquivos são localizados pelo nome indicado no índice.
+- O template do PPT (Planejamento.pptx) fica na pasta Planejamento Tributário, fora
+  desta subpasta, e é localizado pelo próprio File ID.
+- **Regra de acionamento:** buscar esses arquivos somente quando o usuário pedir
+  expressamente um planejamento com base na reforma tributária (CBS, IBS,
+  Imposto Seletivo, transição 2026–2033).
+- Sem esse pedido: não buscar, não ler, não citar a reforma. Aplicar apenas as
+  regras dos manuais do projeto.
+- Quando acionado: ler primeiro `Reforma_00_Indice.md`, identificar pelo guia de
+  temas quais arquivos tratam do caso e ler somente esses. Citar o artigo e a lei
+  que fundamentam cada conclusão.
+- Os arquivos `Reforma_LC214_*` trazem a LC 214/2025 compilada, já com as
+  alterações da LC 227/2026 e da LC 235/2026. Os arquivos `Reforma_LC227_*` trazem
+  a LC 227/2026 (Comitê Gestor, processo administrativo do IBS, saldo credor de
+  ICMS, ITCMD). Quando a conclusão depender de dispositivo marcado como alterado
+  ou incluído, informar essa condição no relatório.
+
 ### Tema Visual
 
 - **Regra absoluta:** todo gráfico, dashboard, relatório e apresentação usa exclusivamente tons claros.

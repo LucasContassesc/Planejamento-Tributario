@@ -464,8 +464,11 @@ COMPONENTE 3 — APRESENTAÇÃO POWERPOINT (.pptx)
 
 TEMPLATE OBRIGATÓRIO:
 - Arquivo: Planejamento.pptx
-- Local: Google Drive → Pasta "Claude"
+- Local: Meu Drive > Claude > Planejamento Tributário > Planejamento.pptx
 - File ID: 1MwQ77lLDsixv4mkXjzN3WDAadonebu5n
+- ID da pasta "Planejamento Tributário": 1Zcm0Vjr_aB699-Lc7Mbc396zxW0HpH5B
+- Localizar sempre pelo File ID. Se o download falhar, buscar pelo nome
+  "Planejamento.pptx" dentro da pasta acima antes de reportar erro.
 
 O fundo de todos os slides é o do template original — textura triangular clara,
 barra lateral preta arredondada à esquerda, logo Contassesc vermelho no canto
