@@ -24,10 +24,10 @@ Mensagem padrão ao iniciar o planejamento:
 2. Verificar o RBT12 e definir quais regimes serão comparados:
    - RBT12 ≤ R$ 4.800.000: Lucro Real × Lucro Presumido × Simples Nacional
    - RBT12 > R$ 4.800.000: Lucro Real × Lucro Presumido (informar exclusão do SN)
-3. Validar as informações conforme checklist do `Manual_Calculo_Tributario.txt`.
+3. Validar as informações conforme checklist do `MANUAL_CALCULO_v5.md`.
 4. Solicitar apenas dados essenciais faltantes (um pedido direto, sem lista de perguntas).
-5. Executar os cálculos conforme `Manual_Calculo_Tributario.txt`.
-6. Estruturar a entrega conforme `Modelo_Relatorio_Tributario.txt`.
+5. Executar os cálculos conforme `MANUAL_CALCULO_v5.md`.
+6. Estruturar a entrega conforme `MODELO_RELATORIO_v5.md`.
 
 ---
 
@@ -55,6 +55,16 @@ Mensagem padrão ao iniciar o planejamento:
   - Somar INSS Patronal ao total apenas quando Anexo IV.
   - Aplicar variantes (sem ICMS, monofásico, exportação) quando informadas pelo usuário.
 - Aplicar retenções e antecipações apenas quando informadas.
+
+### Manuais complementares
+
+- `MANUAL_CREDITO_PRESUMIDO.md`: acionar quando o usuário pedir cálculo de crédito
+  presumido, apuração de ICMS com TTD, Fundo Social ou FUMDES. Em comparação de
+  regimes com TTD, usar junto com o `MANUAL_CALCULO_v5.md`: este para o ICMS, o
+  outro para os demais tributos.
+- `MANUAL_CUSTO_EMPREGADO.md`: acionar quando o usuário pedir custo de empregado,
+  simulação de contratação, folha, INSS ou IRRF sobre salário e provisões
+  trabalhistas.
 
 ### Legislação da Reforma Tributária
 

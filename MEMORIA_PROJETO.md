@@ -27,9 +27,12 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 - **Simples Híbrido é estruturalmente desvantajoso** em negócios de alta margem / baixas compras porque a CBS não cumulativa gera pouco crédito de entrada; seu valor estratégico está em elevar o crédito ao cliente sem sair do Simples
 - **Ponto de indiferença da CBS** entre tratamento não cumulativo e cumulativo fica em torno de 60% de compras sobre receita no comércio
 - **Metodologia de projeção do RBT12**: usar base recorrente (base × fator de crescimento), não receita incremental aditiva
-- **Regra 2026**: majoração das presunções aplica-se à receita acima do limite anual de R$ 5M e deve ser modelada em separado
 - **Vantagem do Lucro Real** em negócios de CMV alto depende de as compras igualarem ou aproximarem o CMV (premissa de estabilidade de estoque deve ser sinalizada)
-- **Regra 2026** (majoração das presunções de IRPJ/CSLL) e **adicional de IRPJ** devem sempre ser verificados nas análises de LP
+- **Regra 2026**: majoração das presunções de IRPJ/CSLL aplica-se à receita acima do limite anual de R$ 5M, modelada em separado; Regra 2026 e adicional de IRPJ sempre verificados nas análises de LP
+- **Margem informada pelo usuário é lucro líquido após IRPJ, adicional e CSLL**: converter para lucro tributável por grossing up (÷ 0,76) antes de calcular os tributos do Lucro Real
+- **Sem CPP patronal sobre pró-labore no Lucro Real e no Lucro Presumido**: premissa do modelo é pró-labore não obrigatório no regime normal; encargos de 28,8% incidem só sobre a folha de empregados
+- **Base de PIS/COFINS no Lucro Presumido** é a receita bruta operacional; receita financeira fica fora
+- **Crédito de ICMS sobre combustível** só se aplica a empresa com débito de ICMS (comércio e indústria)
 
 ## Princípios de qualidade do output
 
@@ -47,10 +50,12 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 
 ## Ferramentas e recursos
 
-- **Excel**: workbooks de 6–7 abas (Resumo Executivo, Premissas, abas de detalhe por regime, Comparativo, Painel Visual); validados com script de recálculo
-- **Dashboards HTML**: arquivo único autocontido com navegação por abas, Chart.js ou similar para visualizações, estilizado para desktop; reconstruído iterativamente conforme feedback
-- **PowerPoint (PPTX)**: decks de 5–6 slides com linguagem de design específica — títulos em Cambria, corpo em Calibri, barras de acento verticais, capas bicolores, preenchimentos de card pastel, gráficos nativos do PowerPoint; gerados via pptxgenjs e validados/renderizados via LibreOffice
-- **Saída de arquivos**: scripts Python via bash escrevendo em `/mnt/user-data/outputs/`; PPTX validado com `/mnt/skills/public/pptx/scripts/office/validate.py`; conversão para PDF via `/mnt/skills/public/pptx/scripts/office/soffice.py`; extração de texto de PDF via `pdftotext -layout` com fallback para `pdftoppm` e `pdfplumber`
+- **Excel**: workbooks de 6–7 abas (Resumo Executivo, Premissas, abas por regime, Comparativo, Painel Visual); validados com script de recálculo
+- **Dashboards HTML**: arquivo único autocontido, tema claro obrigatório (fundo #F7F6F2), fonte Lora nos títulos e valores, IBM Plex Sans e Mono no corpo e nos números; barras comparativas em grid de 3 colunas para o valor nunca ser cortado; checklist visual antes da entrega
+- **PowerPoint (PPTX)**: gerado sobre o template `Planejamento.pptx` (Meu Drive > Claude > Planejamento Tributário), clonando o slide base via ZIP e inserindo conteúdo com python-pptx; fontes Georgia e Calibri; pptxgenjs não é usado; QA visual via soffice.py e pdftoppm
+- **Legislação da reforma**: 18 arquivos .md da LC 214 compilada e da LC 227 na subpasta Reforma Tributária do Drive, lidos somente quando o usuário pede planejamento com base na reforma
+- **Manuais complementares**: crédito presumido de TTD/SC e custo de empregado
+- **Saída de arquivos**: scripts Python via bash escrevendo em `/mnt/user-data/outputs/`; extração de PDF via `pdftotext -layout` com fallback para `pdftoppm` e `pdfplumber`
 
 ## Restrições técnicas conhecidas
 

@@ -26,7 +26,6 @@ Resposta direta e concisa. Sem cumprimentos, sem introdução.
 
 Detalhamento só sob pedido explícito.
 
-Pontos eliminados por duplicação: "modalizadores" aparecia em dois blocos, "apontar erro com explicação" em dois blocos, "técnica/objetiva/categórica" repetido em três blocos.
 
 ## Fechamento de resposta
 

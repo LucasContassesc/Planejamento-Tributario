@@ -178,7 +178,31 @@ Alíquota Efetiva = INSS Total / Base
 
 ### 2. IRRF — apurar pelos dois métodos e reter o menor
 
-**Tabela progressiva (comum aos dois métodos):**
+**Camada 1 — Isenção e redutor (sobre o salário bruto):**
+
+| Base de Cálculo | Alíquota | Dedução |
+|-----------------|----------|---------|
+| Até R$ 5.000,00 | 0,00% | — |
+| De R$ 5.000,01 até R$ 7.350,00 | 27,50% | R$ 978,62 |
+
+Esta camada não é uma faixa de cálculo direto. Os dois parâmetros — o teto de
+R$ 7.350,00 e a dedução de R$ 978,62 — definem o **redutor** aplicado ao imposto
+apurado na Camada 2:
+
+```
+Redutor = 978,62 − (0,133145 × Salário Bruto)
+
+onde 0,133145 = 978,62 / 7.350
+```
+
+O redutor vale R$ 312,90 no bruto de R$ 5.000,00 e cai linearmente até zero no
+bruto de R$ 7.350,00. Acima de R$ 7.350,00 não há redutor.
+
+> Aplicar `Base × 27,5% − 978,62` como faixa direta produz R$ 396,38 de imposto
+> em uma base de R$ 5.000,00, quebrando a isenção. A dedução de R$ 978,62 só
+> funciona na forma de redutor.
+
+**Camada 2 — Tabela progressiva (comum aos dois métodos):**
 
 | Faixa | De | Até | Taxa | Dedução |
 |-------|-----|-----|------|---------|
@@ -208,19 +232,35 @@ Base IR = (Salário + Comissão + Prêmio) − R$ 607,20
 IR Bruto = (Base IR × Taxa da faixa) − Dedução da faixa
 ```
 
-**Redutor da faixa de transição:**
+**Aplicação do redutor (Camada 1):**
 
 ```
-Se 5.000,00 ≤ Base Encargos ≤ 7.350,00:
-   Redutor = 978,62 − (0,133145 × Base Encargos)
-   IR = IR Bruto − Redutor
+Se Salário Bruto < R$ 5.000,00              →  IR = 0
+
+Se 5.000,00 ≤ Salário Bruto ≤ 7.350,00:
+   Redutor = 978,62 − (0,133145 × Salário Bruto)
+   IR = MAX(0; IR Bruto − Redutor)
+
+Se Salário Bruto > R$ 7.350,00              →  IR = IR Bruto (sem redutor)
 ```
 
-**Isenção:**
+O redutor incide sobre o **salário bruto**, não sobre a base de IR já líquida
+de INSS e dependentes.
 
-```
-Se Base Encargos < R$ 5.000,00  →  IR = 0
-```
+> **Piso obrigatório em zero.** O redutor é limitado ao valor do imposto e nunca
+> gera crédito. Sem a trava, salário na faixa intermediária com vários
+> dependentes produz IRRF negativo: R$ 5.500,00 com 5 dependentes dá IR bruto
+> de R$ 220,13 contra redutor de R$ 246,32 — resultado −R$ 26,19.
+
+**Progressão resultante:**
+
+| Salário Bruto | Base (simplificado) | IR Bruto | Redutor | IRRF |
+|--------------|--------------------|---------|---------|------|
+| R$ 5.000,00 | R$ 4.392,80 | R$ 312,89 | R$ 312,90 | R$ 0,00 |
+| R$ 5.500,00 | R$ 4.892,80 | R$ 436,79 | R$ 246,32 | R$ 190,47 |
+| R$ 6.000,00 | R$ 5.392,80 | R$ 574,29 | R$ 179,75 | R$ 394,54 |
+| R$ 7.000,00 | R$ 6.392,80 | R$ 849,29 | R$ 46,60 | R$ 802,68 |
+| R$ 7.350,00 | R$ 6.742,80 | R$ 945,54 | R$ 0,00 | R$ 945,54 |
 
 **Escolha e retenção:**
 
