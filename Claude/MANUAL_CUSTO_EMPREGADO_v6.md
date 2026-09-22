@@ -1,4 +1,4 @@
-# MANUAL DE CÁLCULO — CUSTO DE EMPREGADO E FOLHA
+# MANUAL DE CÁLCULO — CUSTO DE EMPREGADO E FOLHA (v6.0)
 ### Referência técnica — fórmulas extraídas da planilha Custo_Empregado.xlsx
 
 ---
@@ -380,5 +380,5 @@ esconde a informação mais útil para o cliente.
 
 ---
 
-*Manual de Custo de Empregado v1.0*
+*Manual de Custo de Empregado v6.0*
 *Fórmulas extraídas da planilha Custo_Empregado.xlsx*

@@ -1,4 +1,4 @@
-# MODELO PADRÃO DE RELATÓRIO TRIBUTÁRIO
+# MODELO PADRÃO DE RELATÓRIO TRIBUTÁRIO (v6.0)
 
 > **REGRA VISUAL ABSOLUTA:** Todo gráfico, dashboard, relatório e apresentação usa **exclusivamente tons claros**.
 > Fundo padrão: `#F7F6F2`. Nunca usar dark mode, fundos pretos ou cinzas escuros em nenhum elemento.
@@ -463,12 +463,11 @@ COMPONENTE 3 — APRESENTAÇÃO POWERPOINT (.pptx)
 ==================================================
 
 TEMPLATE OBRIGATÓRIO:
-- Arquivo: Planejamento.pptx
-- Local: Meu Drive > Claude > Planejamento Tributário > Planejamento.pptx
-- File ID: 1MwQ77lLDsixv4mkXjzN3WDAadonebu5n
-- ID da pasta "Planejamento Tributário": 1Zcm0Vjr_aB699-Lc7Mbc396zxW0HpH5B
-- Localizar sempre pelo File ID. Se o download falhar, buscar pelo nome
-  "Planejamento.pptx" dentro da pasta acima antes de reportar erro.
+- Arquivo: `Planejamento.pptx`
+- Local: raiz do repositório, no mesmo diretório dos manuais e prompts
+- Ler direto do sistema de arquivos. Não há conector de Drive neste ambiente.
+- Nunca sobrescrever o template: copiar para o diretório de trabalho antes de
+  clonar os slides.
 
 O fundo de todos os slides é o do template original — textura triangular clara,
 barra lateral preta arredondada à esquerda, logo Contassesc vermelho no canto
@@ -478,7 +477,7 @@ inferior direito. Nunca recriar o fundo manualmente.
 INSTRUÇÃO TÉCNICA — GERAÇÃO OBRIGATÓRIA
 ----------------------------------------------
 
-1. Baixar o Planejamento.pptx do Google Drive via MCP (File ID acima).
+1. Copiar o `Planejamento.pptx` da raiz do repositório para o diretório de trabalho.
 2. Clonar o slide base N vezes via manipulação direta do ZIP (zipfile Python):
    - Duplicar ppt/slides/slide1.xml e ppt/slides/_rels/slide1.xml.rels
      para slide2.xml, slide3.xml, ... slideN.xml
@@ -488,7 +487,7 @@ INSTRUÇÃO TÉCNICA — GERAÇÃO OBRIGATÓRIA
 3. Abrir o arquivo resultante com python-pptx e adicionar o conteúdo
    de cada slide com add_textbox, add_shape e add_connector.
 4. Nunca usar pptxgenjs. Nunca recriar o background.
-5. Salvar em /mnt/user-data/outputs/ com nome descritivo.
+5. Salvar em `saida/` com nome descritivo.
 6. QA visual obrigatório: soffice.py → pdftoppm → inspecionar todos os slides → corrigir.
 7. Gerar após o dashboard HTML.
 
@@ -575,4 +574,4 @@ SLIDE 5 (sem SN) ou SLIDE 6 (com SN) — PARECER TÉCNICO
 - Notas: parecer expandido com referência aos números calculados
 ==================================================
 
-*Modelo de Relatório v5.0 — inclui Simples Nacional*
+*Modelo de Relatório v6.0*

@@ -1,5 +1,5 @@
 ==================================================
-DADOS PARA PLANEJAMENTO TRIBUTÁRIO
+DADOS PARA PLANEJAMENTO TRIBUTÁRIO (v6.0)
 ==================================================
 
 CONFIGURAÇÃO DO PERÍODO
@@ -196,3 +196,7 @@ FORMATO DO RELATÓRIO
 [ ] Relatório Completo (todas as abas + gráficos + dashboard + PPT)
 
 ==================================================
+
+---
+
+*Template de Coleta v6.0*

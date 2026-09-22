@@ -1,4 +1,4 @@
-# MANUAL DE CÁLCULO TRIBUTÁRIO
+# MANUAL DE CÁLCULO TRIBUTÁRIO (v6.0)
 ### Referência técnica — fórmulas extraídas das planilhas
 
 ---
@@ -670,6 +670,6 @@ Antes de calcular, confirmar:
 
 ---
 
-*Manual de Cálculo v4.1 — integra Lucro Real, Lucro Presumido e Simples Nacional*
+*Manual de Cálculo v6.0 — integra Lucro Real, Lucro Presumido e Simples Nacional*
 *Correções: lucro tributável, base PIS/COFINS LP, crédito ICMS combustível*
 *Sem CPP patronal sobre pró-labore no Lucro Real e no Lucro Presumido*

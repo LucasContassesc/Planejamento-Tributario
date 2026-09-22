@@ -1,4 +1,4 @@
-# MEMÓRIA DO PROJETO
+# MEMÓRIA DO PROJETO (v6.0)
 
 *(Conteúdo derivado de conversas anteriores dentro deste Projeto. Escopo limitado ao Projeto — cada Projeto tem espaço de memória separado.)*
 
@@ -62,3 +62,7 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 - Estrutura de divs do HTML deve ser validada página a página antes da inserção para evitar abas em branco
 - Font-size percentual no body não escala elementos filhos com px fixo — requer multiplicação direta em px
 - f-strings com padrões `${}` na geração de HTML causam conflito com template literals — usar concatenação de strings
+
+---
+
+*Memória do Projeto v6.0*

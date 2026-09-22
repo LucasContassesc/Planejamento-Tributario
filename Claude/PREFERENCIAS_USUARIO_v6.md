@@ -1,4 +1,4 @@
-# PREFERÊNCIAS DO USUÁRIO
+# PREFERÊNCIAS DO USUÁRIO (v6.0)
 
 *(Configuradas em Configurações > Perfil; aplicam-se a todas as conversas)*
 
@@ -38,3 +38,7 @@ Resposta termina no conteúdo solicitado. Sem frase extra após entregar a infor
 Exemplo do erro: "De nada! Boa sorte na produção do carrossel, tem tudo pra performar bem. Quando publicar, seria legal saber o resultado! Qualquer coisa é só chamar."
 
 Correção: "De nada."
+
+---
+
+*Preferências do Usuário v6.0*

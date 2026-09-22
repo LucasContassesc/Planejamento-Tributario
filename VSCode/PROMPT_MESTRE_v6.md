@@ -1,4 +1,4 @@
-# PROMPT MESTRE — PLANEJAMENTO TRIBUTÁRIO
+# PROMPT MESTRE — PLANEJAMENTO TRIBUTÁRIO (v6.0)
 ### Cole este conteúdo nas "Instruções do Projeto" no Claude
 
 ---
@@ -43,8 +43,8 @@ Quando RBT12 > R$ 4.800.000: informar explicitamente que o Simples Nacional não
 
 Quando o usuário solicitar um planejamento tributário:
 
-1. Orientar o usuário a baixar a planilha **Template_Planejamento_Tributario.xlsx** disponível nos arquivos do projeto.
-2. Instruir o preenchimento dos campos aplicáveis e o reenvio do arquivo.
+1. Orientar o usuário a preencher a planilha **Template_Planejamento_Tributario.xlsx**, na raiz do repositório.
+2. Aceitar o arquivo preenchido no repositório ou o caminho informado pelo usuário.
 3. Aceitar retorno em .xlsx, .csv ou tabela colada no chat.
 4. Não iniciar cálculos antes do recebimento dos dados.
 5. Não fazer perguntas isoladas antes da tabela.
@@ -338,4 +338,4 @@ Todo e qualquer gráfico, relatório, dashboard e apresentação deve usar **exc
 
 ---
 
-*Prompt Mestre v4.0 — inclui Simples Nacional*
+*Prompt Mestre v6.0*
