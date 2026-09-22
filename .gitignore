@@ -17,3 +17,6 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Variante Claude: mantida apenas em disco
+/Claude/
