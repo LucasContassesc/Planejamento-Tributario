@@ -6,7 +6,9 @@
 
 # Saídas geradas
 /outputs/
+/saida/
 *.pptx
+!/Planejamento.pptx
 *.html
 
 # Temporários do Office
