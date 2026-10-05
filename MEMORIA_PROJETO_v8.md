@@ -1,4 +1,4 @@
-# MEMÓRIA DO PROJETO (v7.0)
+# MEMÓRIA DO PROJETO (v8.0)
 
 *(Conteúdo derivado de conversas anteriores. Escopo limitado a este repositório.)*
 
@@ -43,6 +43,7 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 ## Abordagem e padrões
 
 - **Coleta estruturada primeiro**: Comercial fornece parâmetros financeiros detalhados (RBT12, folha, razão compras/receita, alíquotas de ICMS, pró-labore, histórico de regime); o trabalho começa com template de coleta quando os parâmetros ainda não foram fornecidos
+- **Plano antes do cálculo**: com os dados validados, o agente apresenta o plano do planejamento (dados, regimes, premissas, pendências, cenários, entregáveis e ordem de execução) e só calcula após a confirmação do usuário
 - **Refinamento iterativo**: as análises passam por múltiplas rodadas de correção e expansão; Comercial corrige ativamente erros técnicos e as correções são incorporadas de imediato
 - **Camadas de cenário**: o caso base é construído primeiro; depois cenários de crescimento (+35%, +50%, +65–75%) são acrescentados, mantendo relações proporcionais entre as variáveis
 - **Três entregáveis padrão** por trabalho: workbook Excel multi-abas, dashboard HTML interativo e apresentação PowerPoint
@@ -65,4 +66,4 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 
 ---
 
-*Memória do Projeto v7.0*
+*Memória do Projeto v8.0*

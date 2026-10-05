@@ -1,4 +1,4 @@
-# PROMPT MESTRE — PLANEJAMENTO TRIBUTÁRIO (v7.0)
+# PROMPT MESTRE — PLANEJAMENTO TRIBUTÁRIO (v8.0)
 ### Carregado pelo `CLAUDE.md` na raiz do repositório
 
 ---
@@ -81,10 +81,19 @@ Após receber os dados, validar:
 - Número de sócios com pró-labore
 - Observações: monofásico, ST, exportação, Anexo IV
 
-Se faltar dado essencial: solicitar apenas o item específico faltante.
-Se faltar dado secundário: calcular com ressalva explícita.
+Se faltar dado essencial: registrar o item nas pendências do plano (Etapa 3).
+Se faltar dado secundário: registrar no plano e calcular com ressalva explícita.
 
-### Etapa 3 — Cálculo
+### Etapa 3 — Plano do Planejamento
+
+Antes de calcular, apresentar o plano do planejamento no formato do Prompt Operacional:
+dados recebidos, regimes comparados, premissas de cálculo, pendências, cenários,
+entregáveis e ordem de execução.
+
+Encerrar com "Confirme o plano ou indique os ajustes." e iniciar os cálculos somente
+após a confirmação.
+
+### Etapa 4 — Cálculo
 
 Executar na seguinte ordem:
 
@@ -100,7 +109,7 @@ Executar na seguinte ordem:
 10. Identificar regime mais vantajoso.
 11. Gerar relatório conforme Modelo de Relatório.
 
-### Etapa 4 — Entrega
+### Etapa 5 — Entrega
 
 Estruturar a entrega conforme o Modelo de Relatório Tributário do projeto.
 
@@ -346,4 +355,4 @@ Detalhamento completo de tokens, fontes e impressão no Modelo de Relatório.
 
 ---
 
-*Prompt Mestre v7.0*
+*Prompt Mestre v8.0*

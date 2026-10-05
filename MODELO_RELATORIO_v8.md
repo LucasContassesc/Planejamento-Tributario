@@ -1,4 +1,4 @@
-# MODELO PADRÃO DE RELATÓRIO TRIBUTÁRIO (v7.0)
+# MODELO PADRÃO DE RELATÓRIO TRIBUTÁRIO (v8.0)
 
 > **REGRA VISUAL ABSOLUTA:**
 > Excel e PowerPoint usam **exclusivamente tons claros**, fundo padrão `#F7F6F2`. Nunca usar dark mode, fundos pretos ou cinzas escuros nesses arquivos.
@@ -742,4 +742,4 @@ SLIDE 5 (sem SN) ou SLIDE 6 (com SN) — PARECER TÉCNICO
 - Notas: parecer expandido com referência aos números calculados
 ==================================================
 
-*Modelo de Relatório v7.0*
+*Modelo de Relatório v8.0*

@@ -1,5 +1,5 @@
 ==================================================
-DADOS PARA PLANEJAMENTO TRIBUTÁRIO (v7.0)
+DADOS PARA PLANEJAMENTO TRIBUTÁRIO (v8.0)
 ==================================================
 
 CONFIGURAÇÃO DO PERÍODO
@@ -199,4 +199,4 @@ FORMATO DO RELATÓRIO
 
 ---
 
-*Template de Coleta v7.0*
+*Template de Coleta v8.0*

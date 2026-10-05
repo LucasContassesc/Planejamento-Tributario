@@ -1,4 +1,4 @@
-# Planejamento Tributário v7.0 — versão VS Code
+# Planejamento Tributário v8.0 — versão VS Code
 
 Base técnica para análises comparativas de regimes tributários, na variante de
 execução local (VS Code / Claude Code).
@@ -10,15 +10,15 @@ execução local (VS Code / Claude Code).
 ├── CLAUDE.md                        carregado automaticamente pelo Claude Code
 ├── .gitignore
 ├── .gitattributes                   força LF
-├── PROMPT_MESTRE_v7.md
-├── PROMPT_OPERACIONAL_v7.md
-├── MANUAL_CALCULO_v7.md
-├── MANUAL_CREDITO_PRESUMIDO_v7.md
-├── MANUAL_CUSTO_EMPREGADO_v7.md
-├── MODELO_RELATORIO_v7.md
-├── TEMPLATE_PLANEJAMENTO_v7.md
-├── MEMORIA_PROJETO_v7.md
-├── PREFERENCIAS_USUARIO_v7.md
+├── PROMPT_MESTRE_v8.md
+├── PROMPT_OPERACIONAL_v8.md
+├── MANUAL_CALCULO_v8.md
+├── MANUAL_CREDITO_PRESUMIDO_v8.md
+├── MANUAL_CUSTO_EMPREGADO_v8.md
+├── MODELO_RELATORIO_v8.md
+├── TEMPLATE_PLANEJAMENTO_v8.md
+├── MEMORIA_PROJETO_v8.md
+├── PREFERENCIAS_USUARIO_v8.md
 ├── Template_Planejamento_Tributario.xlsx
 ├── Planejamento.pptx                template do PPT, nunca sobrescrever
 ├── Reforma Tributaria/              18 arquivos .md, lidos sob demanda
@@ -31,10 +31,10 @@ Quatro arquivos são dependentes de ambiente e existem em duas versões:
 
 | Arquivo | Claude | VS Code |
 |---|---|---|
-| `PROMPT_MESTRE_v7.md` | planilha nos arquivos do projeto | planilha na raiz do repositório |
-| `PROMPT_OPERACIONAL_v7.md` | reforma no Drive, por File ID | reforma em `Reforma Tributaria/` |
-| `MODELO_RELATORIO_v7.md` | template baixado do Drive por MCP; dashboard como artifact; QA com `soffice.py` | template lido da raiz; dashboard em `saida/`; QA com `soffice --headless` |
-| `MEMORIA_PROJETO_v7.md` | caminhos do Drive e do container | caminhos locais |
+| `PROMPT_MESTRE_v8.md` | planilha nos arquivos do projeto | planilha na raiz do repositório |
+| `PROMPT_OPERACIONAL_v8.md` | reforma no Drive, por File ID | reforma em `Reforma Tributaria/` |
+| `MODELO_RELATORIO_v8.md` | template baixado do Drive por MCP; dashboard como artifact; QA com `soffice.py` | template lido da raiz; dashboard em `saida/`; QA com `soffice --headless` |
+| `MEMORIA_PROJETO_v8.md` | caminhos do Drive e do container | caminhos locais |
 | `CLAUDE.md` | não existe; prompt mestre nas Instruções do Projeto | carrega prompt mestre e operacional |
 
 Os cinco arquivos restantes são idênticos nas duas versões: manuais de cálculo,
@@ -48,7 +48,7 @@ Alteração de caminho ou de ferramenta atinge apenas a versão correspondente.
 
 ## Versionamento
 
-Todos os arquivos compartilham a mesma versão (v7.0). Uma alteração em qualquer
+Todos os arquivos compartilham a mesma versão (v8.0). Uma alteração em qualquer
 regra sobe a versão de todo o conjunto, nas duas variantes, mesmo nos arquivos
 sem mudança de conteúdo. Isso evita comparar manuais de versões distintas.
 
@@ -57,6 +57,14 @@ sem mudança de conteúdo. Isso evita comparar manuais de versões distintas.
 - Python 3 com `openpyxl` e `python-pptx`
 - LibreOffice (`soffice`) e Poppler (`pdftoppm`, `pdftotext`) para o QA do PPT e leitura de PDF
 - `Planejamento.pptx` na raiz do repositório (não incluído no repositório até ser adicionado)
+
+## Alterações na v8.0
+
+- Plano do planejamento obrigatório antes do cálculo: dados recebidos, regimes comparados, premissas, pendências, cenários, entregáveis e ordem de execução.
+- Cálculo iniciado somente após a confirmação do plano pelo usuário.
+- Pendências de dados passam a constar no plano, sem mensagem separada de pergunta.
+- `PROMPT_MESTRE`: nova Etapa 3 (Plano do Planejamento); Cálculo e Entrega passam a Etapas 4 e 5.
+- Arquivos com alteração de conteúdo: `PROMPT_OPERACIONAL_v8.md`, `PROMPT_MESTRE_v8.md`, `MEMORIA_PROJETO_v8.md`. Os demais mudaram apenas de versão.
 
 ## Alterações na v7.0
 

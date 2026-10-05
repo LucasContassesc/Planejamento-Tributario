@@ -1,4 +1,4 @@
-# PREFERÊNCIAS DO USUÁRIO (v7.0)
+# PREFERÊNCIAS DO USUÁRIO (v8.0)
 
 *(Configuradas em Configurações > Perfil; aplicam-se a todas as conversas)*
 
@@ -41,4 +41,4 @@ Correção: "De nada."
 
 ---
 
-*Preferências do Usuário v7.0*
+*Preferências do Usuário v8.0*
