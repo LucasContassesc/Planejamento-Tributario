@@ -21,6 +21,6 @@ Ler sob demanda:
 Caminhos:
 
 - Template de coleta: `Template_Planejamento_Tributario.xlsx`
-- Entregáveis: `saida/`
+- Entregáveis: `Entregaveis/`
 
 Não alterar manuais, prompts ou templates durante um planejamento. Alteração de regra segue a seção "Regra de manutenção" do `README.md`.

@@ -9,7 +9,7 @@
 ESTRUTURA OBRIGATÓRIA DA ENTREGA
 ==================================================
 
-A entrega final é um único arquivo HTML autocontido em `saida/`: dashboard
+A entrega final é um único arquivo HTML autocontido em `Entregaveis/`: dashboard
 interativo com abas, memória de cálculo editável, botão de tema e botão
 "Gerar PDF".
 
@@ -391,7 +391,7 @@ PDF COM BASE NOS DADOS SALVOS:
   geração.
 
 ==================================================
-DASHBOARD — PADRÃO VISUAL E TÉCNICO (HTML em saida/)
+DASHBOARD — PADRÃO VISUAL E TÉCNICO (HTML em Entregaveis/)
 ==================================================
 
 > TEMA INICIAL CLARO OBRIGATÓRIO: o dashboard abre no tema Claro (fundo #F5F6F8).
@@ -626,7 +626,7 @@ Regras de impressão:
   atenção em 2 colunas
 
 Ambiente:
-- Salvar o dashboard em saida/ e abrir o arquivo no navegador. Aberto localmente,
+- Salvar o dashboard em Entregaveis/ e abrir o arquivo no navegador. Aberto localmente,
   window.print() funciona sem restrição de sandbox
 
 ESTRUTURA DO PAINEL (adaptar conforme regimes analisados):

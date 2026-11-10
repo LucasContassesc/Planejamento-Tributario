@@ -6,7 +6,7 @@
 
 # Saídas geradas
 /outputs/
-/saida/
+/Entregaveis/
 *.pptx
 !/Planejamento.pptx
 *.html

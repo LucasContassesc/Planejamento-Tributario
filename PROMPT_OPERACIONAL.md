@@ -151,7 +151,7 @@ Regras:
 
 ### Relatório
 
-- Entregável único: dashboard HTML autocontido, salvo em `saida/`. Não gerar Excel nem PowerPoint.
+- Entregável único: dashboard HTML autocontido, salvo em `Entregaveis/`. Não gerar Excel nem PowerPoint.
 - Abas na ordem definida no Modelo de Relatório.
   - Quando SN for comparado: incluir aba "Simples Nacional" após "Lucro Presumido".
   - Nunca consolidar tudo em uma única aba.

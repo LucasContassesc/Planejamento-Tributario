@@ -21,7 +21,7 @@ execução local (VS Code / Claude Code).
 ├── PREFERENCIAS_USUARIO.md
 ├── Template_Planejamento_Tributario.xlsx
 ├── Reforma Tributaria/              18 arquivos .md, lidos sob demanda
-└── saida/                           dashboard HTML gerado
+└── Entregaveis/                     dashboard HTML gerado
 ```
 
 ## Diferença em relação à versão Claude
@@ -32,7 +32,7 @@ Quatro arquivos são dependentes de ambiente e existem em duas versões:
 |---|---|---|
 | `PROMPT_MESTRE.md` | planilha nos arquivos do projeto | planilha na raiz do repositório |
 | `PROMPT_OPERACIONAL.md` | reforma no Drive, por File ID | reforma em `Reforma Tributaria/` |
-| `MODELO_RELATORIO.md` | dashboard como artifact | dashboard em `saida/`, aberto no navegador |
+| `MODELO_RELATORIO.md` | dashboard como artifact | dashboard em `Entregaveis/`, aberto no navegador |
 | `MEMORIA_PROJETO.md` | caminhos do Drive e do container | caminhos locais |
 | `CLAUDE.md` | não existe; prompt mestre nas Instruções do Projeto | carrega prompt mestre e operacional |
 
@@ -59,6 +59,7 @@ sem mudança de conteúdo. Isso evita comparar manuais de versões distintas.
 
 ## Alterações na v10.0
 
+- Pasta de entrega renomeada de `saida/` para `Entregaveis/` (prompts, `CLAUDE.md`, README e `.gitignore`).
 - Novo padrão visual do dashboard, aprovado a partir do canvas "Dashboard Planejamento Tributário · Proposta v8" (claude.ai).
 - Painel reorganizado: veredito com regime recomendado, justificativa numérica, régua de carga efetiva e economia no topo; cards de regime; composição da carga em uma barra empilhada por regime com tabela de diferenças; Fator R e pontos de atenção.
 - Removidos do Painel: barras agrupadas por tributo (uma linha por regime em cada tributo), painel lateral de veredito e barras de composição por regime. O detalhamento por tributo permanece nas abas de regime, no Comparativo e na Memória de Cálculo.
