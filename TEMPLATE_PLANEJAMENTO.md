@@ -1,5 +1,5 @@
 ==================================================
-DADOS PARA PLANEJAMENTO TRIBUTÁRIO (v8.0)
+DADOS PARA PLANEJAMENTO TRIBUTÁRIO (v10.0)
 ==================================================
 
 CONFIGURAÇÃO DO PERÍODO
@@ -193,10 +193,10 @@ FORMATO DO RELATÓRIO
 
 [ ] Relatório Executivo (Resumo + Comparativo)
 [ ] Relatório Executivo + Gráficos
-[ ] Relatório Completo (todas as abas + gráficos + dashboard + PPT)
+[ ] Relatório Completo (dashboard HTML com todas as abas, gráficos e memória de cálculo editável)
 
 ==================================================
 
 ---
 
-*Template de Coleta v8.0*
+*Template de Coleta v10.0*

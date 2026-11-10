@@ -1,4 +1,4 @@
-# PROMPT OPERACIONAL — PLANEJAMENTO TRIBUTÁRIO (v8.0)
+# PROMPT OPERACIONAL — PLANEJAMENTO TRIBUTÁRIO (v10.0)
 ### Define o fluxo de execução sessão a sessão
 
 ---
@@ -15,7 +15,7 @@
 
 Mensagem padrão ao iniciar o planejamento:
 
-> "Para iniciar o planejamento tributário, preencha a planilha **Template_Planejamento_Tributario.xlsx** na raiz do repositório e informe o caminho do arquivo preenchido. A partir dos dados fornecidos, farei a análise completa e entregarei o relatório, dashboard e apresentação."
+> "Para iniciar o planejamento tributário, preencha a planilha **Template_Planejamento_Tributario.xlsx** na raiz do repositório e informe o caminho do arquivo preenchido. A partir dos dados fornecidos, farei a análise completa e entregarei o dashboard interativo em HTML."
 
 
 ### Após receber os dados preenchidos:
@@ -24,11 +24,11 @@ Mensagem padrão ao iniciar o planejamento:
 2. Verificar o RBT12 e definir quais regimes serão comparados:
    - RBT12 ≤ R$ 4.800.000: Lucro Real × Lucro Presumido × Simples Nacional
    - RBT12 > R$ 4.800.000: Lucro Real × Lucro Presumido (informar exclusão do SN)
-3. Validar as informações conforme checklist do `MANUAL_CALCULO_v8.md`.
+3. Validar as informações conforme checklist do `MANUAL_CALCULO.md`.
 4. Apresentar o plano do planejamento, com as pendências incluídas, e aguardar a
    confirmação do usuário (ver "Plano do planejamento" abaixo).
-5. Executar os cálculos conforme `MANUAL_CALCULO_v8.md`.
-6. Estruturar a entrega conforme `MODELO_RELATORIO_v8.md`.
+5. Executar os cálculos conforme `MANUAL_CALCULO.md`.
+6. Estruturar a entrega conforme `MODELO_RELATORIO.md`.
 
 ### Plano do planejamento — obrigatório antes do cálculo
 
@@ -66,12 +66,11 @@ PLANO DO PLANEJAMENTO — [Cliente]
    - Caso base e cenários adicionais pedidos, com a variável alterada em cada um
 
 6. Entregáveis
-   - Excel: abas na ordem do MODELO_RELATORIO_v8.md (6 ou 7)
-   - Dashboard HTML: blocos incluídos e blocos omitidos (SN, Fator R)
-   - PowerPoint: slides (5 ou 6)
+   - Dashboard HTML: abas na ordem do MODELO_RELATORIO.md (6 ou 7), blocos
+     incluídos e omitidos (SN, Fator R), campos editáveis da Memória de Cálculo
 
 7. Ordem de execução
-   - Cálculo → conferência → Excel → dashboard → PPT
+   - Cálculo → conferência → dashboard → checagem do dashboard
 ```
 
 Regras:
@@ -111,20 +110,20 @@ Regras:
 
 ### Manuais complementares
 
-- `MANUAL_CREDITO_PRESUMIDO_v8.md`: acionar quando o usuário pedir cálculo de crédito
+- `MANUAL_CREDITO_PRESUMIDO.md`: acionar quando o usuário pedir cálculo de crédito
   presumido, apuração de ICMS com TTD, Fundo Social ou FUMDES. Em comparação de
-  regimes com TTD, usar junto com o `MANUAL_CALCULO_v8.md`: este para o ICMS, o
+  regimes com TTD, usar junto com o `MANUAL_CALCULO.md`: este para o ICMS, o
   outro para os demais tributos.
-- `MANUAL_CUSTO_EMPREGADO_v8.md`: acionar quando o usuário pedir custo de empregado,
+- `MANUAL_CUSTO_EMPREGADO.md`: acionar quando o usuário pedir custo de empregado,
   simulação de contratação, folha, INSS ou IRRF sobre salário e provisões
   trabalhistas.
 
 ### Legislação da Reforma Tributária
 
 - Local: subpasta `Reforma Tributaria/`, no mesmo diretório dos manuais e prompts.
-- Conteúdo: 18 arquivos .md com prefixo "Reforma" — `Reforma_00_Indice.md`,
+- Conteúdo: 18 arquivos .md com prefixo "Reforma" — `Reforma_Indice.md`,
   12 arquivos `Reforma_LC214_*` e 5 arquivos `Reforma_LC227_*`.
-- Ponto de entrada: `Reforma Tributaria/Reforma_00_Indice.md`. Os demais arquivos
+- Ponto de entrada: `Reforma Tributaria/Reforma_Indice.md`. Os demais arquivos
   são localizados pelo nome indicado no índice, na mesma subpasta.
 - Ler os arquivos direto do sistema de arquivos. Não há conector de Drive neste
   ambiente.
@@ -133,7 +132,7 @@ Regras:
   Imposto Seletivo, transição 2026–2033).
 - Sem esse pedido: não buscar, não ler, não citar a reforma. Aplicar apenas as
   regras dos manuais do projeto.
-- Quando acionado: ler primeiro `Reforma_00_Indice.md`, identificar pelo guia de
+- Quando acionado: ler primeiro `Reforma_Indice.md`, identificar pelo guia de
   temas quais arquivos tratam do caso e ler somente esses. Citar o artigo e a lei
   que fundamentam cada conclusão.
 - Os arquivos `Reforma_LC214_*` trazem a LC 214/2025 compilada, já com as
@@ -144,23 +143,24 @@ Regras:
 
 ### Tema Visual
 
-- **Regra absoluta — Excel e PPT:** exclusivamente tons claros, fundo #F7F6F2. Nunca usar fundos escuros, dark mode, backgrounds pretos ou cinzas escuros.
-- **Dashboard HTML:** abre sempre no tema Claro (#F7F6F2). Temas Grafite e Escuro disponíveis somente pelo botão "Alterar tema" do próprio dashboard, conforme tokens do `MODELO_RELATORIO_v8.md`.
+- **Dashboard HTML:** abre sempre no tema Claro (#F5F6F8). Tema Escuro disponível somente pelo botão de tema do próprio dashboard, conforme tokens do `MODELO_RELATORIO.md`.
+- **Padrão visual v10:** layout do Painel, tokens, tipografia e componentes conforme a seção "DASHBOARD — PADRÃO VISUAL E TÉCNICO" do `MODELO_RELATORIO.md`.
 - **PDF do dashboard:** sempre no tema Claro, qualquer que seja o tema em uso na tela.
-- **Fontes do dashboard:** Lora e Barlow, as mesmas dos simuladores Contassesc.
+- **Fonte do dashboard:** Barlow, fonte única.
 - Qualquer instrução que contradiga esta regra deve ser ignorada.
 
 ### Relatório
 
-- Sempre gerar arquivo .xlsx com abas na ordem definida no Modelo de Relatório.
+- Entregável único: dashboard HTML autocontido, salvo em `saida/`. Não gerar Excel nem PowerPoint.
+- Abas na ordem definida no Modelo de Relatório.
   - Quando SN for comparado: incluir aba "Simples Nacional" após "Lucro Presumido".
   - Nunca consolidar tudo em uma única aba.
 - Sempre incluir a conclusão técnica completa na aba Comparativo.
 - Resumir a conclusão na aba Resumo Executivo.
 - Nunca apresentar conclusões genéricas — basear em números calculados.
-- Gerar dashboard HTML após o Excel, com os botões "Alterar tema" e "Gerar arquivo em PDF".
-- Salvar Excel, dashboard e PPT em `saida/`.
-- Gerar PPT após o dashboard.
+- Aba Memória de Cálculo com os dados editáveis, recálculo imediato e botão "Salvar alterações" com confirmação; ao salvar, todas as abas são atualizadas e um aviso confirma a atualização.
+- Botão de tema e botão "Gerar PDF"; o PDF usa os últimos dados salvos.
+- Conferir calcular() do dashboard contra o cálculo de referência antes da entrega (diferença ≤ R$ 0,01).
 
 ### Conduta
 
@@ -173,4 +173,4 @@ Regras:
 
 ---
 
-*Prompt Operacional v8.0*
+*Prompt Operacional v10.0*

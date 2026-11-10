@@ -1,4 +1,4 @@
-# MEMÓRIA DO PROJETO (v8.0)
+# MEMÓRIA DO PROJETO (v10.0)
 
 *(Conteúdo derivado de conversas anteriores. Escopo limitado a este repositório.)*
 
@@ -46,14 +46,12 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 - **Plano antes do cálculo**: com os dados validados, o agente apresenta o plano do planejamento (dados, regimes, premissas, pendências, cenários, entregáveis e ordem de execução) e só calcula após a confirmação do usuário
 - **Refinamento iterativo**: as análises passam por múltiplas rodadas de correção e expansão; Comercial corrige ativamente erros técnicos e as correções são incorporadas de imediato
 - **Camadas de cenário**: o caso base é construído primeiro; depois cenários de crescimento (+35%, +50%, +65–75%) são acrescentados, mantendo relações proporcionais entre as variáveis
-- **Três entregáveis padrão** por trabalho: workbook Excel multi-abas, dashboard HTML interativo e apresentação PowerPoint
+- **Entregável único** por trabalho: dashboard HTML interativo com abas e memória de cálculo editável; Excel e PowerPoint não são gerados
 - **Ressalvas são esperadas**: cada análise encerra com sinalização explícita de premissas, pontos de sensibilidade e condições sob as quais a recomendação se inverteria
 
 ## Ferramentas e recursos
 
-- **Excel**: workbooks de 6–7 abas (Resumo Executivo, Premissas, abas por regime, Comparativo, Painel Visual); validados com script de recálculo
-- **Dashboards HTML**: arquivo único autocontido; tema inicial Claro obrigatório (fundo #F7F6F2), com botão "Alterar tema" para Grafite e Escuro (paletas dos simuladores Contassesc) e botão "Gerar arquivo em PDF" via impressão do navegador, sempre no tema Claro; cores exclusivamente por tokens CSS; fontes Lora (títulos, corpo e labels) e Barlow (valores, números e botões), as mesmas dos simuladores; barras comparativas em grid de 3 colunas para o valor nunca ser cortado; checklist visual antes da entrega, conferido nos três temas; salvo em `saida/` e aberto no navegador
-- **PowerPoint (PPTX)**: gerado sobre o template `Planejamento.pptx` (raiz do repositório), clonando o slide base via ZIP e inserindo conteúdo com python-pptx; fontes Georgia e Calibri; pptxgenjs não é usado; QA visual via `soffice --headless` (LibreOffice local) e pdftoppm
+- **Dashboard HTML**: arquivo único autocontido, 6–7 abas (Painel, Resumo Executivo, abas por regime, Comparativo, Memória de Cálculo); resultados produzidos por função calcular() em JavaScript, conferida contra o cálculo de referência; Memória de Cálculo editável com recálculo imediato, salvamento com confirmação, aviso de dados atualizados e persistência em localStorage por ID do relatório; PDF sempre com os últimos dados salvos; padrão visual v10 (Painel com veredito e economia no topo, cards de regime, composição em barras empilhadas, tabela de diferenças, Fator R e pontos de atenção; base neutra; verde somente no regime vencedor e na economia); tema inicial Claro obrigatório (fundo #F5F6F8), com botão de tema para Escuro e botão "Gerar PDF" via impressão do navegador, sempre no tema Claro; cores exclusivamente por tokens CSS; fonte única Barlow; barras empilhadas em grid de 3 colunas para o valor nunca ser cortado; checklist visual antes da entrega, conferido nos dois temas e em 390px; salvo em `saida/` e aberto no navegador
 - **Legislação da reforma**: 18 arquivos .md da LC 214 compilada e da LC 227 na subpasta `Reforma Tributaria/`, lidos somente quando o usuário pede planejamento com base na reforma
 - **Manuais complementares**: crédito presumido de TTD/SC e custo de empregado
 - **Saída de arquivos**: scripts Python escrevendo em `saida/`; extração de PDF via `pdftotext -layout` com fallback para `pdftoppm` e `pdfplumber`
@@ -66,4 +64,4 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 
 ---
 
-*Memória do Projeto v8.0*
+*Memória do Projeto v10.0*

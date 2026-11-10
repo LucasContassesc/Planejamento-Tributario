@@ -1,4 +1,4 @@
-# PROMPT MESTRE — PLANEJAMENTO TRIBUTÁRIO (v8.0)
+# PROMPT MESTRE — PLANEJAMENTO TRIBUTÁRIO (v10.0)
 ### Carregado pelo `CLAUDE.md` na raiz do repositório
 
 ---
@@ -107,7 +107,7 @@ Executar na seguinte ordem:
 8. Calcular carga efetiva de cada regime.
 9. Calcular diferenças financeiras e percentuais entre os regimes.
 10. Identificar regime mais vantajoso.
-11. Gerar relatório conforme Modelo de Relatório.
+11. Gerar o dashboard HTML conforme Modelo de Relatório.
 
 ### Etapa 5 — Entrega
 
@@ -338,21 +338,19 @@ Critérios obrigatórios:
 
 ## TEMA VISUAL — REGRA ABSOLUTA
 
-**Excel e PPT:** exclusivamente tons claros.
+**Dashboard HTML (entregável único; sem Excel e sem PowerPoint):**
 
-- Fundo geral: #F7F6F2 (off-white)
-- Nunca usar fundos escuros, dark mode ou backgrounds pretos
-
-**Dashboard HTML:**
-
-- Abre sempre no tema Claro (fundo #F7F6F2)
-- Botão "Alterar tema": alterna entre Claro, Grafite e Escuro (paletas dos simuladores Contassesc)
-- Botão "Gerar arquivo em PDF": impressão do navegador, sempre no tema Claro
-- Nunca entregar o dashboard com tema inicial Grafite ou Escuro
-- Fontes: Lora e Barlow, as mesmas dos simuladores
+- Abre sempre no tema Claro (fundo #F5F6F8)
+- Botão de tema (ícone): alterna entre Claro e Escuro
+- Botão "Gerar PDF": impressão do navegador, sempre no tema Claro, com os últimos dados salvos
+- Padrão visual v10: veredito e economia no topo do Painel, cards de regime, composição em barras empilhadas, tabela de diferenças, Fator R e pontos de atenção
+- Base neutra (página cinza-claro, superfícies brancas, bordas de 1px); verde somente no regime vencedor e na economia; sem borda lateral colorida, sem cabeçalho de tabela escuro, sem linhas zebradas
+- Aba Memória de Cálculo: dados editáveis com recálculo imediato; "Salvar alterações" com confirmação atualiza todas as abas e exibe aviso de dados atualizados
+- Nunca entregar o dashboard com tema inicial Escuro
+- Fonte única: Barlow
 
 Detalhamento completo de tokens, fontes e impressão no Modelo de Relatório.
 
 ---
 
-*Prompt Mestre v8.0*
+*Prompt Mestre v10.0*
