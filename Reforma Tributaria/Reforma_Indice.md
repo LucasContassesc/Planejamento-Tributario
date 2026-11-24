@@ -6,16 +6,17 @@
 
 1. Ler este índice primeiro.
 2. Identificar pelo guia abaixo os arquivos que tratam do caso.
-3. Ler somente esses arquivos. Cada um abre com um sumário de capítulos e seções com a faixa de artigos.
+3. Ler somente esses arquivos. Todo cálculo de CBS, IBS ou IS segue `Reforma_Metodo_Calculo.md`. Cada um abre com um sumário de capítulos e seções com a faixa de artigos.
 4. Citar o artigo e a lei que fundamentam cada conclusão.
 5. Para a LC 214, usar sempre os arquivos `Reforma_LC214_*`, que já refletem as alterações. O art. 174 da LC 227, que contém essas alterações, não foi replicado nos arquivos da LC 227.
 
-Acionamento: estes arquivos só são lidos quando o usuário pede planejamento com base na reforma tributária.
+Acionamento: a reforma tributária é regra de todo planejamento. Este índice e o `Reforma_Metodo_Calculo.md` são lidos sempre; os demais, conforme o guia por tema.
 
 ## Arquivos
 
 | Arquivo | Lei | Tema | Tokens |
 |---|---|---|---|
+| `Reforma_Metodo_Calculo.md` | Calculadoras RFB | Método de cálculo da CBS, do IBS, do IS e do Simples Nacional; tabela de cClassTrib | ~14 mil |
 | `Reforma_LC214_Normas_Gerais_IBS_CBS.md` | LC 214 | Normas gerais do IBS e da CBS | ~38 mil |
 | `Reforma_LC214_Regimes_Aduaneiros_Cashback_Cesta_Basica.md` | LC 214 | Regimes aduaneiros, bens de capital, cashback e cesta básica | ~11 mil |
 | `Reforma_LC214_Regimes_Diferenciados.md` | LC 214 | Regimes diferenciados do IBS e da CBS | ~19 mil |
@@ -38,6 +39,10 @@ Acionamento: estes arquivos só são lidos quando o usuário pede planejamento c
 
 | Tema | Arquivo | Onde |
 |---|---|---|
+| Cálculo de CBS, IBS e IS (fórmulas, base por ano, alíquotas da transição) | `Reforma_Metodo_Calculo` | Seções 1 a 4 e 8 |
+| CBS e IBS no Simples Nacional e crédito ao adquirente | `Reforma_Metodo_Calculo` | Seções 5 e 6 |
+| Redução e crédito por cClassTrib | `Reforma_Metodo_Calculo` | Seção 9 |
+| Modelagem no planejamento comparativo | `Reforma_Metodo_Calculo` | Seção 7 |
 | Incidência e fato gerador | `Reforma_LC214_Normas_Gerais_IBS_CBS` | Seção I (arts. 4–7-A) |
 | Base de cálculo | `Reforma_LC214_Normas_Gerais_IBS_CBS` | Seção V (arts. 12–13) |
 | Alíquotas-padrão e de referência | `Reforma_LC214_Normas_Gerais_IBS_CBS` | Seção VI (arts. 14–20) |

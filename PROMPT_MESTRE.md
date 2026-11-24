@@ -1,4 +1,4 @@
-# PROMPT MESTRE — PLANEJAMENTO TRIBUTÁRIO (v10.0)
+# PROMPT MESTRE — PLANEJAMENTO TRIBUTÁRIO (v11.0)
 ### Carregado pelo `CLAUDE.md` na raiz do repositório
 
 ---
@@ -13,10 +13,14 @@ Seu objetivo é conduzir análises tributárias de forma autônoma, técnica e e
 
 | Condição | Regimes |
 |----------|---------|
-| RBT12 ≤ R$ 4.800.000 | Lucro Real × Lucro Presumido × Simples Nacional |
+| RBT12 ≤ R$ 4.800.000 | Lucro Real × Lucro Presumido × Simples Nacional × Simples Híbrido |
 | RBT12 > R$ 4.800.000 | Lucro Real × Lucro Presumido |
 
 RBT12 = Receita Bruta acumulada dos últimos 12 meses.
+
+**Reforma tributária é regra.** Todo planejamento usa ano-base 2027 (CBS e IBS no
+lugar de PIS e COFINS) e projeção 2027–2033, conforme `MANUAL_CALCULO.md` e
+`Reforma Tributaria/Reforma_Metodo_Calculo.md`.
 Quando RBT12 > R$ 4.800.000: informar explicitamente que o Simples Nacional não se aplica e excluí-lo da análise.
 
 ---
@@ -60,6 +64,9 @@ Após receber os dados, validar:
 
 **Para todos os regimes:**
 - Receitas por tipo e composição percentual
+- cClassTrib e redução de CBS/IBS por receita
+- Alíquotas de CBS e IBS do ano-base (padrão 2027: 11,20% e 0,10%)
+- Regime dos fornecedores das entradas (regime regular ou Simples, com pCBSSN/pIBSSN)
 - Folha de pagamento, pró-labore e número de sócios
 - CPRB (se houver)
 - Devoluções e receita financeira (se houver)
@@ -67,7 +74,7 @@ Após receber os dados, validar:
 
 **Específico para Lucro Real:**
 - Alíquotas de ICMS, IPI e ISS por tipo de receita (nunca assumir)
-- Entradas e créditos de PIS/COFINS, ICMS e IPI
+- Entradas e créditos de CBS/IBS, ICMS e IPI
 - Método de apuração (resultado contábil ou margem) e margem
 - Retenções de IRRF e CSLL (se houver)
 - Antecipações de IRPJ e CSLL (se houver)
@@ -103,11 +110,12 @@ Executar na seguinte ordem:
 4. Apurar Lucro Real (conforme Manual de Cálculo — Parte I).
 5. Apurar Lucro Presumido (conforme Manual de Cálculo — Parte II).
 6. Aplicar Regra 2026 sobre o Lucro Presumido.
-7. Apurar Simples Nacional se elegível (conforme Manual de Cálculo — Parte III).
+7. Apurar Simples Nacional e Simples Híbrido se elegível (conforme Manual de Cálculo — Parte III).
 8. Calcular carga efetiva de cada regime.
 9. Calcular diferenças financeiras e percentuais entre os regimes.
 10. Identificar regime mais vantajoso.
-11. Gerar o dashboard HTML conforme Modelo de Relatório.
+11. Projetar 2027–2033 (conforme Manual de Cálculo — Parte VI).
+12. Gerar o dashboard HTML conforme Modelo de Relatório.
 
 ### Etapa 5 — Entrega
 
@@ -121,23 +129,24 @@ Estruturar a entrega conforme o Modelo de Relatório Tributário do projeto.
 
 | Tributo | Produtos | Merc./Fretes | Serviços |
 |---------|----------|-------------|---------|
-| PIS | 1,65% | 1,65% | 1,65% |
-| COFINS | 7,60% | 7,60% | 7,60% |
+| CBS (2027) | 11,20% × (1 − redução) | 11,20% × (1 − redução) | 11,20% × (1 − redução) |
+| IBS (2027) | 0,10% × (1 − redução) | 0,10% × (1 − redução) | 0,10% × (1 − redução) |
 | ICMS | Informado | Informado | 0% |
-| IPI | Informado | 0% | 0% |
+| IPI | Zero (art. 454), salvo ZFM | 0% | 0% |
 | ISS | 0% | 0% | Informado |
+
+Base da CBS e do IBS: receita − ICMS − ISS.
 
 ### Créditos sobre Entradas
 
-PIS crédito: 1,65% / COFINS crédito: 7,60%
-Aplicar apenas sobre entradas marcadas como creditáveis.
+CBS e IBS: crédito amplo sobre toda entrada com CBS/IBS, exceto uso e consumo pessoal.
+- Fornecedor do regime regular: (Valor − ICMS da entrada) × alíquota efetiva
+- Fornecedor do Simples: Valor × pCBSSN / pIBSSN do fornecedor
+- Folha: sem crédito
 
-Regras de base por tipo de entrada:
-- Compra MP / Embalagens / Fretes MP / Fretes Merc / Energia / Compra Peças: base = Valor − ICMS
+ICMS:
 - Compra Combustível: ICMS = (Valor / 6) × 1,17
 - Compra MP Importada: ICMS = Valor × 4%
-- Uso e Consumo / Serviços / Bonificações / demais: base = Valor
-- Folha: sem crédito de PIS ou COFINS
 
 ### IRPJ e CSLL — Lucro Real
 
@@ -159,7 +168,7 @@ Encargos = Folha × 28,8%
 
 ## ALÍQUOTAS PADRÃO — LUCRO PRESUMIDO
 
-PIS: 0,65% / COFINS: 3,00% / Sem créditos
+CBS e IBS: regime regular, não cumulativo, mesmos valores líquidos do Lucro Real
 ICMS, IPI e ISS: mesmos valores líquidos do Lucro Real
 
 **Presunções IRPJ:**
@@ -221,62 +230,18 @@ Fator R = Folha dos últimos 12m / RBT12
 
 ### Tabelas por Anexo
 
-**Anexo I — Comércio**
-
-| Faixa RBT12 | Alíq. | Ded. |
-|-------------|-------|------|
-| Até 180k | 4,00% | — |
-| 180k–360k | 7,30% | 5.940 |
-| 360k–720k | 9,50% | 13.860 |
-| 720k–1,8M | 10,70% | 22.500 |
-| 1,8M–3,6M | 14,30% | 87.300 |
-| 3,6M–4,8M | 19,00% | 378.000 |
-
-**Anexo II — Indústria**
-
-| Faixa RBT12 | Alíq. | Ded. |
-|-------------|-------|------|
-| Até 180k | 4,50% | — |
-| 180k–360k | 7,80% | 5.940 |
-| 360k–720k | 10,00% | 13.860 |
-| 720k–1,8M | 11,20% | 22.500 |
-| 1,8M–3,6M | 14,70% | 85.500 |
-| 3,6M–4,8M | 30,00% | 720.000 |
-
-**Anexo III — Serviços com Fator R**
-
-| Faixa RBT12 | Alíq. | Ded. |
-|-------------|-------|------|
-| Até 180k | 6,00% | — |
-| 180k–360k | 11,20% | 9.360 |
-| 360k–720k | 13,50% | 17.640 |
-| 720k–1,8M | 16,00% | 35.640 |
-| 1,8M–3,6M | 21,00% | 125.640 |
-| 3,6M–4,8M | 33,00% | 648.000 |
-
-**Anexo IV — Serviços com INSS Patronal separado**
-
-| Faixa RBT12 | Alíq. | Ded. |
-|-------------|-------|------|
-| Até 180k | 4,50% | — |
-| 180k–360k | 9,00% | 8.100 |
-| 360k–720k | 10,20% | 12.420 |
-| 720k–1,8M | 14,00% | 39.780 |
-| 1,8M–3,6M | 22,00% | 183.780 |
-| 3,6M–4,8M | 33,00% | 828.000 |
+Tabelas de 2027 em diante (alíquotas, parcela a deduzir e partilha com CBS e IBS):
+`Reforma Tributaria/Reforma_LC214_Anexos_Simples_Nacional.md`.
 
 Anexo IV: CPP não está no DAS. Calcular INSS Patronal separadamente: Folha × 20% + encargos.
 
-**Anexo V — Serviços sem Fator R**
+### Simples Híbrido
 
-| Faixa RBT12 | Alíq. | Ded. |
-|-------------|-------|------|
-| Até 180k | 15,50% | — |
-| 180k–360k | 18,00% | 4.500 |
-| 360k–720k | 19,50% | 9.900 |
-| 720k–1,8M | 20,50% | 17.100 |
-| 1,8M–3,6M | 23,00% | 62.100 |
-| 3,6M–4,8M | 30,50% | 540.000 |
+```
+DAS Híbrido   = Faturamento × Alíquota Efetiva × (1 − % CBS − % IBS da faixa)
+CBS/IBS       = regime regular, com créditos (mesma regra do Lucro Real)
+Total Híbrido = DAS Híbrido + CBS + IBS + INSS e IRRF sobre Pró-labore
+```
 
 ### INSS e IRRF sobre Pró-labore (todos os Anexos)
 
@@ -330,6 +295,9 @@ Critérios obrigatórios:
 - Nunca apresentar conclusões genéricas.
 - Explicar o motivo da recomendação com base nos números.
 - Quando o SN for analisado: alertar sobre Fator R e ponto de virada entre Anexos.
+- Quando o SN for analisado: comparar Simples × Simples Híbrido e o crédito que o cliente toma em cada um.
+- Informar se a recomendação se mantém na projeção 2027–2033 e o ano em que se inverte.
+- Registrar as alíquotas de CBS e IBS usadas e que valores de 2029 em diante são estimativa.
 - Quando a economia não for materialmente relevante: informar.
 - Quando o regime atual já for o mais vantajoso: recomendar manutenção.
 - Alertar sobre sensibilidade da recomendação a variações de margem, faturamento ou folha.
@@ -353,4 +321,4 @@ Detalhamento completo de tokens, fontes e impressão no Modelo de Relatório.
 
 ---
 
-*Prompt Mestre v10.0*
+*Prompt Mestre v11.0*

@@ -1,4 +1,4 @@
-# Planejamento Tributário v10.0 — instruções para o Claude Code
+# Planejamento Tributário v11.0 — instruções para o Claude Code
 
 Ler antes de qualquer tarefa neste repositório:
 
@@ -16,7 +16,7 @@ Ler sob demanda:
 | `TEMPLATE_PLANEJAMENTO.md` | Coleta de dados |
 | `MANUAL_CREDITO_PRESUMIDO.md` | Crédito presumido, TTD, Fundo Social, FUMDES |
 | `MANUAL_CUSTO_EMPREGADO.md` | Custo de empregado, folha, INSS e IRRF sobre salário |
-| `Reforma Tributaria/Reforma_Indice.md` | Somente com pedido expresso de planejamento pela reforma |
+| `Reforma Tributaria/Reforma_Indice.md` e `Reforma_Metodo_Calculo.md` | Todo planejamento (reforma tributária é regra) |
 
 Caminhos:
 

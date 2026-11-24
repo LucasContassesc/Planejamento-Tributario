@@ -1,4 +1,4 @@
-# MEMÓRIA DO PROJETO (v10.0)
+# MEMÓRIA DO PROJETO (v11.0)
 
 *(Conteúdo derivado de conversas anteriores. Escopo limitado a este repositório.)*
 
@@ -14,16 +14,16 @@ Perfis de cliente já encontrados: empresas de comércio varejista (revenda de m
 
 Trabalho ativo envolve análises multirregime de complexidade crescente:
 
-- Integração da CBS (substituindo PIS/COFINS) sob a reforma tributária em todas as comparações de regime
+- **Reforma tributária é regra** desde a v11.0: todo planejamento usa ano-base 2027 (CBS 11,20% e IBS 0,10% por padrão, no lugar de PIS/COFINS) e projeção 2027–2033, pelo método das calculadoras oficiais da Receita Federal (`Reforma_Metodo_Calculo.md`)
 - Modelagem de cenários de crescimento testando os limites de elegibilidade do Simples Nacional (limites de RBT12, sublimites estaduais)
-- Estrutura do Simples Híbrido — manter o DAS com parcela reduzida de PIS/COFINS e recolher a CBS fora do DAS — como opção analítica recorrente
+- Simples Híbrido — DAS sem a parcela de CBS e IBS, com CBS e IBS no regime regular — comparado sempre que o Simples se aplica
 
 Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíquotas estaduais de ICMS (19,5%, 17%, 12%) exercendo papel relevante nos resultados.
 
 ## Princípios técnicos estabelecidos (por correções e refinamentos)
 
 - **ICMS apuração em conta gráfica** deve constar explicitamente nas comparações de regime para empresas na 6ª faixa do Anexo I do Simples — houve correção sobre omissão desse ponto
-- **ADI RFB 15/2007**: PIS/COFINS (9,25%) é creditável pelo cliente do Lucro Real independentemente do regime do fornecedor; a única diferença relevante de crédito ao cliente entre regimes é o ICMS (3,20% no SN vs. 12% nos regimes normais)
+- **Crédito ao cliente na reforma (art. 47, § 9º, LC 214)**: fornecedor do Simples gera crédito só da CBS e do IBS pagos no DAS (pCBSSN e pIBSSN); fornecedor do regime regular ou do Simples Híbrido gera crédito integral. A regra da ADI RFB 15/2007 (PIS/COFINS integral do fornecedor do Simples) vale só até 2026
 - **Simples Híbrido é estruturalmente desvantajoso** em negócios de alta margem / baixas compras porque a CBS não cumulativa gera pouco crédito de entrada; seu valor estratégico está em elevar o crédito ao cliente sem sair do Simples
 - **Ponto de indiferença da CBS** entre tratamento não cumulativo e cumulativo fica em torno de 60% de compras sobre receita no comércio
 - **Metodologia de projeção do RBT12**: usar base recorrente (base × fator de crescimento), não receita incremental aditiva
@@ -31,7 +31,7 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 - **Regra 2026**: majoração das presunções de IRPJ/CSLL aplica-se à receita acima do limite anual de R$ 5M, modelada em separado; Regra 2026 e adicional de IRPJ sempre verificados nas análises de LP
 - **Margem informada pelo usuário é lucro líquido após IRPJ, adicional e CSLL**: converter para lucro tributável por grossing up (÷ 0,76) antes de calcular os tributos do Lucro Real
 - **Sem CPP patronal sobre pró-labore no Lucro Real e no Lucro Presumido**: premissa do modelo é pró-labore não obrigatório no regime normal; encargos de 28,8% incidem só sobre a folha de empregados
-- **Base de PIS/COFINS no Lucro Presumido** é a receita bruta operacional; receita financeira fica fora
+- **CBS e IBS no Lucro Presumido**: regime regular não cumulativo, iguais ao Lucro Real; a diferença entre LR e LP fica em IRPJ, adicional e CSLL
 - **Crédito de ICMS sobre combustível** só se aplica a empresa com débito de ICMS (comércio e indústria)
 
 ## Princípios de qualidade do output
@@ -51,8 +51,8 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 
 ## Ferramentas e recursos
 
-- **Dashboard HTML**: arquivo único autocontido, 6–7 abas (Painel, Resumo Executivo, abas por regime, Comparativo, Memória de Cálculo); resultados produzidos por função calcular() em JavaScript, conferida contra o cálculo de referência; Memória de Cálculo editável com recálculo imediato, salvamento com confirmação, aviso de dados atualizados e persistência em localStorage por ID do relatório; PDF sempre com os últimos dados salvos; padrão visual v10 (Painel com veredito e economia no topo, cards de regime, composição em barras empilhadas, tabela de diferenças, Fator R e pontos de atenção; base neutra; verde somente no regime vencedor e na economia); tema inicial Claro obrigatório (fundo #F5F6F8), com botão de tema para Escuro e botão "Gerar PDF" via impressão do navegador, sempre no tema Claro; cores exclusivamente por tokens CSS; fonte única Barlow; barras empilhadas em grid de 3 colunas para o valor nunca ser cortado; checklist visual antes da entrega, conferido nos dois temas e em 390px; salvo em `Entregaveis/` e aberto no navegador
-- **Legislação da reforma**: 18 arquivos .md da LC 214 compilada e da LC 227 na subpasta `Reforma Tributaria/`, lidos somente quando o usuário pede planejamento com base na reforma
+- **Dashboard HTML**: arquivo único autocontido, 7–8 abas (Painel, Resumo Executivo, abas por regime, Comparativo, Projeção 2027–2033, Memória de Cálculo); resultados produzidos por função calcular() em JavaScript, conferida contra o cálculo de referência; Memória de Cálculo editável com recálculo imediato, salvamento com confirmação, aviso de dados atualizados e persistência em localStorage por ID do relatório; PDF sempre com os últimos dados salvos; padrão visual v10 (Painel com veredito e economia no topo, cards de regime, composição em barras empilhadas, tabela de diferenças, Fator R e pontos de atenção; base neutra; verde somente no regime vencedor e na economia); tema inicial Claro obrigatório (fundo #F5F6F8), com botão de tema para Escuro e botão "Gerar PDF" via impressão do navegador, sempre no tema Claro; cores exclusivamente por tokens CSS; fonte única Barlow; barras empilhadas em grid de 3 colunas para o valor nunca ser cortado; checklist visual antes da entrega, conferido nos dois temas e em 390px; salvo em `Entregaveis/` e aberto no navegador
+- **Legislação da reforma**: 19 arquivos .md da LC 214 compilada, da LC 227 e do método de cálculo das calculadoras oficiais (CBS, IBS, IS e Simples Nacional) na subpasta `Reforma Tributaria/`; índice e método de cálculo lidos em todo planejamento, demais arquivos conforme o guia de temas
 - **Manuais complementares**: crédito presumido de TTD/SC e custo de empregado
 - **Saída de arquivos**: scripts Python escrevendo em `Entregaveis/`; extração de PDF via `pdftotext -layout` com fallback para `pdftoppm` e `pdfplumber`
 
@@ -64,4 +64,4 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 
 ---
 
-*Memória do Projeto v10.0*
+*Memória do Projeto v11.0*

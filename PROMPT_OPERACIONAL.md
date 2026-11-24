@@ -1,4 +1,4 @@
-# PROMPT OPERACIONAL — PLANEJAMENTO TRIBUTÁRIO (v10.0)
+# PROMPT OPERACIONAL — PLANEJAMENTO TRIBUTÁRIO (v11.0)
 ### Define o fluxo de execução sessão a sessão
 
 ---
@@ -22,7 +22,7 @@ Mensagem padrão ao iniciar o planejamento:
 
 1. Ler e organizar os dados recebidos.
 2. Verificar o RBT12 e definir quais regimes serão comparados:
-   - RBT12 ≤ R$ 4.800.000: Lucro Real × Lucro Presumido × Simples Nacional
+   - RBT12 ≤ R$ 4.800.000: Lucro Real × Lucro Presumido × Simples Nacional × Simples Híbrido
    - RBT12 > R$ 4.800.000: Lucro Real × Lucro Presumido (informar exclusão do SN)
 3. Validar as informações conforme checklist do `MANUAL_CALCULO.md`.
 4. Apresentar o plano do planejamento, com as pendências incluídas, e aguardar a
@@ -45,7 +45,7 @@ PLANO DO PLANEJAMENTO — [Cliente]
    - Composição das receitas por tipo (%) e atividade predominante
 
 2. Regimes comparados
-   - LR × LP × SN ou LR × LP, com o motivo (RBT12 frente ao limite de R$ 4.800.000)
+   - LR × LP × SN × SN Híbrido ou LR × LP, com o motivo (RBT12 frente ao limite de R$ 4.800.000)
    - Simples: Anexo, Fator R e variantes (ST, monofásico, exportação, Anexo IV),
      quando aplicáveis
 
@@ -55,7 +55,9 @@ PLANO DO PLANEJAMENTO — [Cliente]
    - Alíquotas de ICMS, IPI e ISS; créditos de PIS/COFINS, ICMS e IPI considerados
    - Folha, pró-labore, encargos e CPRB
    - Manuais complementares acionados (crédito presumido, custo de empregado)
-   - Legislação da reforma: somente com pedido expresso
+   - Reforma tributária: ano-base 2027, alíquotas de CBS e IBS adotadas, cClassTrib
+     e redução por receita, regime dos fornecedores, projeção 2027–2033 com os
+     parâmetros estimados de 2029 em diante
 
 4. Pendências
    - Dados essenciais faltantes: impedem o cálculo; um item por linha
@@ -66,7 +68,7 @@ PLANO DO PLANEJAMENTO — [Cliente]
    - Caso base e cenários adicionais pedidos, com a variável alterada em cada um
 
 6. Entregáveis
-   - Dashboard HTML: abas na ordem do MODELO_RELATORIO.md (6 ou 7), blocos
+   - Dashboard HTML: abas na ordem do MODELO_RELATORIO.md (7 ou 8), blocos
      incluídos e omitidos (SN, Fator R), campos editáveis da Memória de Cálculo
 
 7. Ordem de execução
@@ -88,6 +90,9 @@ Regras:
 ### Dados
 
 - Nunca assumir alíquotas de ICMS, IPI ou ISS não informadas.
+- CBS e IBS: usar as alíquotas do `MANUAL_CALCULO.md` (2027: 11,20% e 0,10%) salvo
+  alíquota informada pelo usuário. Redução por receita somente com a cClassTrib
+  identificada; sem ela, tributação integral com ressalva.
 - Nunca assumir presunções de IRPJ e CSLL não informadas.
 - Se ICMS, IPI ou ISS não forem informados: confirmar com o usuário se não se aplicam antes de zerar.
 - Nunca assumir o Anexo do Simples Nacional sem dados suficientes.
@@ -106,6 +111,8 @@ Regras:
   - Calcular INSS e IRRF sobre pró-labore separadamente do DAS.
   - Somar INSS Patronal ao total apenas quando Anexo IV.
   - Aplicar variantes (sem ICMS, monofásico, exportação) quando informadas pelo usuário.
+  - Calcular o Simples Híbrido e o crédito de CBS/IBS que o cliente toma em cada opção.
+- Projetar 2027–2033 para todos os regimes comparados (MANUAL_CALCULO, Parte VI).
 - Aplicar retenções e antecipações apenas quando informadas.
 
 ### Manuais complementares
@@ -121,20 +128,21 @@ Regras:
 ### Legislação da Reforma Tributária
 
 - Local: subpasta `Reforma Tributaria/`, no mesmo diretório dos manuais e prompts.
-- Conteúdo: 18 arquivos .md com prefixo "Reforma" — `Reforma_Indice.md`,
-  12 arquivos `Reforma_LC214_*` e 5 arquivos `Reforma_LC227_*`.
+- Conteúdo: 19 arquivos .md com prefixo "Reforma" — `Reforma_Indice.md`,
+  `Reforma_Metodo_Calculo.md`, 12 arquivos `Reforma_LC214_*` e 5 arquivos `Reforma_LC227_*`.
 - Ponto de entrada: `Reforma Tributaria/Reforma_Indice.md`. Os demais arquivos
   são localizados pelo nome indicado no índice, na mesma subpasta.
 - Ler os arquivos direto do sistema de arquivos. Não há conector de Drive neste
   ambiente.
-- **Regra de acionamento:** buscar esses arquivos somente quando o usuário pedir
-  expressamente um planejamento com base na reforma tributária (CBS, IBS,
-  Imposto Seletivo, transição 2026–2033).
-- Sem esse pedido: não buscar, não ler, não citar a reforma. Aplicar apenas as
-  regras dos manuais do projeto.
-- Quando acionado: ler primeiro `Reforma_Indice.md`, identificar pelo guia de
+- **Regra de acionamento:** a reforma tributária é regra de todo planejamento.
+  Ler sempre `Reforma_Indice.md` e `Reforma_Metodo_Calculo.md`. Demais arquivos:
+  somente os indicados pelo guia de temas para o caso.
+- Leitura: ler primeiro `Reforma_Indice.md`, identificar pelo guia de
   temas quais arquivos tratam do caso e ler somente esses. Citar o artigo e a lei
   que fundamentam cada conclusão.
+- Cálculo de CBS, IBS, Imposto Seletivo ou da parcela de CBS e IBS no Simples
+  Nacional: seguir `Reforma_Metodo_Calculo.md`, extraído das calculadoras
+  oficiais da Receita Federal.
 - Os arquivos `Reforma_LC214_*` trazem a LC 214/2025 compilada, já com as
   alterações da LC 227/2026 e da LC 235/2026. Os arquivos `Reforma_LC227_*` trazem
   a LC 227/2026 (Comitê Gestor, processo administrativo do IBS, saldo credor de
@@ -153,7 +161,8 @@ Regras:
 
 - Entregável único: dashboard HTML autocontido, salvo em `Entregaveis/`. Não gerar Excel nem PowerPoint.
 - Abas na ordem definida no Modelo de Relatório.
-  - Quando SN for comparado: incluir aba "Simples Nacional" após "Lucro Presumido".
+  - Quando SN for comparado: incluir aba "Simples Nacional" (com o Simples Híbrido) após "Lucro Presumido".
+  - Incluir sempre a aba "Projeção 2027–2033" após "Comparativo".
   - Nunca consolidar tudo em uma única aba.
 - Sempre incluir a conclusão técnica completa na aba Comparativo.
 - Resumir a conclusão na aba Resumo Executivo.
@@ -173,4 +182,4 @@ Regras:
 
 ---
 
-*Prompt Operacional v10.0*
+*Prompt Operacional v11.0*

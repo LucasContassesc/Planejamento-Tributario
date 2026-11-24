@@ -1,4 +1,4 @@
-# MANUAL DE CÁLCULO TRIBUTÁRIO (v10.0)
+# MANUAL DE CÁLCULO TRIBUTÁRIO (v11.0)
 ### Referência técnica — fórmulas extraídas das planilhas
 
 ---
@@ -10,9 +10,45 @@ Comparar os seguintes regimes, conforme o perfil da empresa:
 - Lucro Real
 - Lucro Presumido
 - Simples Nacional (apenas quando RBT12 ≤ R$ 4.800.000,00)
+- Simples Híbrido: Simples Nacional com CBS e IBS pelo regime regular (apenas quando o Simples se aplica)
 
 Identificar atividade predominante pela composição percentual das receitas.
 Não utilizar CNAE. Não considerar estado ou município.
+
+---
+
+## REGRA DA REFORMA TRIBUTÁRIA (regra-base de todo planejamento)
+
+Todo planejamento é calculado pela reforma tributária do consumo (LC 214/2025).
+Método oficial: `Reforma Tributaria/Reforma_Metodo_Calculo.md`, extraído das
+calculadoras da Receita Federal. Ler esse arquivo em todo planejamento.
+
+| Item | Regra |
+|---|---|
+| Ano-base do comparativo | 2027 |
+| Projeção | 2027 a 2033, em aba própria (PARTE VI) |
+| PIS e COFINS | Extintos a partir de 2027. Substituídos pela CBS |
+| CBS 2027 | Alíquota de referência − 0,1 p.p. (art. 347). Padrão: 11,3% − 0,1 = **11,20%** |
+| IBS 2027 | 0,05% estadual + 0,05% municipal = **0,10%** (art. 344) |
+| ICMS e ISS | Mantidos em 2027. Reduzidos de 2029 a 2032 e extintos em 2033 |
+| IPI | Alíquota zero a partir de 2027, exceto produtos com industrialização incentivada na ZFM (art. 454). IPI informado pelo usuário só é mantido com essa condição confirmada |
+| Base da CBS e do IBS | Receita − ICMS − ISS (até 2032), sem a própria CBS/IBS (art. 12) |
+
+Alíquota de referência da CBS de 11,3%: cálculo do TCU de 28/10/2026, pendente
+de resolução do Senado até 15/12/2026. Confirmar no plano a alíquota vigente e
+registrar como premissa. Alíquota informada pelo usuário prevalece.
+
+Premissa de valores: receitas e entradas informadas sem CBS e IBS (valor da
+operação). CBS e IBS são calculados por fora sobre a base. Dados históricos com
+PIS/COFINS embutidos são usados como aproximação, com ressalva no relatório.
+
+Redução por classificação: cada receita recebe a cClassTrib e o percentual de
+redução da seção 9 do `Reforma_Metodo_Calculo.md` (0% quando tributação integral).
+
+```
+Alíquota efetiva CBS = CBS × (1 − Redução)
+Alíquota efetiva IBS = IBS × (1 − Redução)
+```
 
 ---
 
@@ -31,40 +67,49 @@ Informar explicitamente ao usuário que o Simples Nacional não se aplica.
 
 ## PARTE I — LUCRO REAL
 
-### 1. PIS e COFINS — Débitos sobre Saídas
+### 1. CBS e IBS — Débitos sobre Saídas
 
 ```
-PIS Débito    = Receita Tributável × 1,65%
-COFINS Débito = Receita Tributável × 7,60%
+Base RG por receita = Receita − ICMS − ISS          (seção 2 do Reforma_Metodo_Calculo)
+CBS Débito = Σ Base RG × CBS × (1 − Redução da receita)
+IBS Débito = Σ Base RG × IBS × (1 − Redução da receita)
 ```
 
-### 2. PIS e COFINS — Créditos sobre Entradas
+IPI fora da base. Imposto Seletivo, quando houver, soma na base (seção 1 do
+`Reforma_Metodo_Calculo.md`). Receita financeira: fora do cálculo da CBS/IBS no
+modelo, salvo instrução do usuário (operações financeiras têm regime específico,
+arts. 181–233).
 
-Aplicar apenas sobre entradas marcadas como creditáveis.
-Alíquotas de crédito: PIS 1,65% / COFINS 7,60%
+### 2. CBS e IBS — Créditos sobre Entradas
 
-**Base de cálculo do crédito por tipo de entrada:**
+Crédito amplo: toda aquisição com CBS/IBS gera crédito, exceto uso e consumo
+pessoal (arts. 47 e 57). Folha não gera crédito.
 
-| Tipo de Entrada | Base PIS/COFINS | Base ICMS |
-|----------------|----------------|-----------|
-| Compra MP | Valor − ICMS | Valor × alíq. informada |
-| Embalagens | Valor − ICMS | Valor × alíq. informada |
-| Compra MP Importada | Valor − ICMS | Valor × 4% |
-| Fretes MP | Valor − ICMS | Valor × alíq. informada |
-| Compra Peças | Valor − ICMS | Valor × alíq. informada |
-| Energia (custos) | Valor − ICMS | Valor × alíq. informada |
-| Compra Merc | Valor | Valor × alíq. informada |
-| Fretes Merc | Valor − ICMS | Valor × alíq. informada |
-| Compra Combustível | Valor | (Valor / 6) × 1,17 ¹ |
-| Uso e Consumo | Valor | 0 |
-| Serviços (custo) | Valor | 0 |
-| Bonificações | Valor | Valor × alíq. informada |
-| Demais despesas creditáveis | Valor | — |
-| **Folha** | **0 — sem crédito** | — |
+| Fornecedor da entrada | Crédito CBS | Crédito IBS |
+|---|---|---|
+| Regime regular | (Valor − ICMS da entrada) × CBS × (1 − Redução) | (Valor − ICMS da entrada) × IBS × (1 − Redução) |
+| Optante pelo Simples (no DAS) | Valor × pCBSSN do fornecedor | Valor × pIBSSN do fornecedor |
+| Optante pelo Simples Híbrido | igual ao regime regular | igual ao regime regular |
+| Sem CBS/IBS (alíquota zero, isenção, pessoa física) | 0 | 0 |
+
+pCBSSN e pIBSSN: seção 5 do `Reforma_Metodo_Calculo.md`. Sem a informação,
+considerar fornecedor do regime regular e registrar ressalva.
+
+**Base de ICMS por tipo de entrada (inalterada):**
+
+| Tipo de Entrada | Base ICMS |
+|----------------|-----------|
+| Compra MP, Embalagens, Fretes, Peças, Energia, Compra Merc, Bonificações | Valor × alíq. informada |
+| Compra MP Importada | Valor × 4% |
+| Compra Combustível | (Valor / 6) × 1,17 ¹ |
+| Uso e Consumo, Serviços (custo) | 0 |
+| **Folha** | — |
 
 ```
-PIS Líquido    = PIS Débito    − Σ Créditos PIS
-COFINS Líquido = COFINS Débito − Σ Créditos COFINS
+CBS Líquida = CBS Débito − Σ Créditos CBS
+IBS Líquido = IBS Débito − Σ Créditos IBS
+Saldo credor (crédito > débito): CBS/IBS do período = 0; saldo registrado como
+ressarcível (art. 39) e informado no relatório, fora do total de tributos
 ```
 
 > ¹ Crédito ICMS sobre combustível: aplicável apenas a empresas com
@@ -96,8 +141,9 @@ ISS = Receita de Serviços × Alíquota ISS informada
 Lucro Tributável = Receita Total − Custos Dedutíveis − Despesas Dedutíveis
 ```
 
-> Custos e Despesas Dedutíveis já devem incluir PIS/COFINS, ISS,
-> encargos sobre folha e demais despesas operacionais escrituradas.
+> Custos e Despesas Dedutíveis já devem incluir ISS, encargos sobre folha e
+> demais despesas operacionais escrituradas. CBS e IBS não cumulativos não são
+> custo: entram por fora e o crédito das entradas os neutraliza.
 > O Lucro Tributável é o resultado contábil antes do IRPJ e da CSLL,
 > não a receita bruta deduzida apenas de CMV.
 
@@ -134,7 +180,7 @@ Limites:
 > e tecnicamente defensável para uso em planejamento tributário.
 
 > A margem informada deve refletir o resultado após todos os custos,
-> despesas operacionais, PIS/COFINS, ISS, encargos e impostos sobre o lucro.
+> despesas operacionais, ISS, encargos e impostos sobre o lucro.
 
 Se Lucro Tributável ≤ 0: não calcular IRPJ, Adicional e CSLL.
 
@@ -160,8 +206,8 @@ INSS Empregado (desc.) = retido na fonte — não compõe o custo patronal
 Total Encargos = Encargos sobre Folha
 
 Total Lucro Real =
-    PIS Líquido
-  + COFINS Líquido
+    CBS Líquida
+  + IBS Líquido
   + ICMS Líquido
   + IPI Líquido
   + ISS
@@ -186,23 +232,19 @@ Total Lucro Real =
 
 ## PARTE II — LUCRO PRESUMIDO
 
-### 1. PIS e COFINS
+### 1. CBS e IBS
+
+O regime cumulativo de PIS/COFINS deixa de existir em 2027. A empresa do Lucro
+Presumido apura CBS e IBS no regime regular, não cumulativo, com as mesmas
+regras do Lucro Real:
 
 ```
-PIS    = Receita Bruta Operacional × 0,65%
-COFINS = Receita Bruta Operacional × 3,00%
+CBS Líquida = CBS Líquida (Lucro Real)
+IBS Líquido = IBS Líquido (Lucro Real)
 ```
 
-> No regime cumulativo (Lucro Presumido), a base de PIS/COFINS é a
-> receita bruta operacional — Vendas + Serviços + Aluguéis.
-> Receita financeira não integra essa base (art. 3º, Lei 9.718/98,
-> com a redação anterior à Lei 12.973/2014, aplicável ao cumulativo).
-> Receita financeira de PJ optante pelo LP: tributada separadamente
-> por alíquotas próprias (PIS 0,65% / COFINS 4%) quando houver
-> obrigação específica; confirmar com o usuário se há rendimentos
-> financeiros relevantes antes de incluir ou excluir da base.
-
-Sem créditos.
+Consequência: a diferença entre Lucro Real e Lucro Presumido fica restrita a
+IRPJ, adicional e CSLL. Registrar essa condição na conclusão.
 
 ### 2. ICMS, IPI e ISS
 
@@ -262,8 +304,8 @@ Encargos sobre Folha  = Folha de Salários × 28,8%
 Total Encargos = Encargos sobre Folha
 
 Total Lucro Presumido =
-    PIS
-  + COFINS
+    CBS Líquida
+  + IBS Líquido
   + ICMS Líquido
   + IPI Líquido
   + ISS
@@ -357,84 +399,25 @@ DAS = Faturamento do Período × Alíquota Efetiva
 
 ### 3. Tabelas por Anexo
 
-#### ANEXO I — Comércio
+Fonte única das tabelas: `Reforma Tributaria/Reforma_LC214_Anexos_Simples_Nacional.md`
+(Anexos XVIII a XXII da LC 214, nova redação dos Anexos I a V da LC 123).
 
-| Faixa RBT12 | Alíq. Nominal | Parc. Dedutível |
-|-------------|--------------|----------------|
-| Até R$ 180.000 | 4,00% | — |
-| R$ 180.001 a R$ 360.000 | 7,30% | R$ 5.940,00 |
-| R$ 360.001 a R$ 720.000 | 9,50% | R$ 13.860,00 |
-| R$ 720.001 a R$ 1.800.000 | 10,70% | R$ 22.500,00 |
-| R$ 1.800.001 a R$ 3.600.000 | 14,30% | R$ 87.300,00 |
-| R$ 3.600.001 a R$ 4.800.000 | 19,00% | R$ 378.000,00 |
+| Ano | Tabela a usar |
+|---|---|
+| 2027 e 2028 | "Alíquotas e Partilha" com vigência 1º/1/2027 a 31/12/2028 |
+| 2029 a 2033 | "Alíquotas" com vigência a partir de 1º/1/2029 e "Partilha" do ano |
 
-**Participação por tributo no DAS — Anexo I:**
+A partir de 2027 a partilha substitui PIS e COFINS por CBS e inclui o IBS.
+Na 6ª faixa (RBT12 acima de R$ 3.600.000), ICMS, ISS e IBS saem do DAS e são
+apurados fora dele.
 
-| Faixa | IRPJ | CSLL | COFINS | PIS | CPP | ICMS |
-|-------|------|------|--------|-----|-----|------|
-| 1ª | 5,5% | 3,5% | 12,74% | 2,76% | 41,5% | 34,0% |
-| 2ª | 5,5% | 3,5% | 12,74% | 2,76% | 41,5% | 34,0% |
-| 3ª | 5,5% | 3,5% | 12,74% | 2,76% | 42,0% | 33,5% |
-| 4ª | 5,5% | 3,5% | 12,74% | 2,76% | 42,0% | 33,5% |
-| 5ª | 5,5% | 3,5% | 12,74% | 2,76% | 42,0% | 33,5% |
-| 6ª | 13,5% | 10,0% | 28,27% | 6,13% | 42,1% | 0% |
+```
+pCBSSN = Alíquota Efetiva × % CBS da faixa
+pIBSSN = Alíquota Efetiva × % IBS da faixa
+```
 
----
-
-#### ANEXO II — Indústria
-
-| Faixa RBT12 | Alíq. Nominal | Parc. Dedutível |
-|-------------|--------------|----------------|
-| Até R$ 180.000 | 4,50% | — |
-| R$ 180.001 a R$ 360.000 | 7,80% | R$ 5.940,00 |
-| R$ 360.001 a R$ 720.000 | 10,00% | R$ 13.860,00 |
-| R$ 720.001 a R$ 1.800.000 | 11,20% | R$ 22.500,00 |
-| R$ 1.800.001 a R$ 3.600.000 | 14,70% | R$ 85.500,00 |
-| R$ 3.600.001 a R$ 4.800.000 | 30,00% | R$ 720.000,00 |
-
-**Participação por tributo no DAS — Anexo II:**
-
-| Faixa | IRPJ | CSLL | COFINS | PIS | CPP | IPI | ICMS |
-|-------|------|------|--------|-----|-----|-----|------|
-| 1ª–5ª | 5,5% | 3,5% | 11,51% | 2,49% | 37,5% | 7,5% | 32,0% |
-| 6ª | 8,5% | 7,5% | 20,96% | 4,54% | 23,5% | 35,0% | 0% |
-
----
-
-#### ANEXO III — Serviços e Fator R
-
-| Faixa RBT12 | Alíq. Nominal | Parc. Dedutível |
-|-------------|--------------|----------------|
-| Até R$ 180.000 | 6,00% | — |
-| R$ 180.001 a R$ 360.000 | 11,20% | R$ 9.360,00 |
-| R$ 360.001 a R$ 720.000 | 13,50% | R$ 17.640,00 |
-| R$ 720.001 a R$ 1.800.000 | 16,00% | R$ 35.640,00 |
-| R$ 1.800.001 a R$ 3.600.000 | 21,00% | R$ 125.640,00 |
-| R$ 3.600.001 a R$ 4.800.000 | 33,00% | R$ 648.000,00 |
-
-**Participação por tributo no DAS — Anexo III:**
-
-| Faixa | IRPJ | CSLL | COFINS | PIS | CPP | ISS |
-|-------|------|------|--------|-----|-----|-----|
-| 1ª | 4,0% | 3,5% | 12,82% | 2,78% | 43,4% | 33,5% |
-| 2ª | 4,0% | 3,5% | 14,05% | 3,05% | 43,4% | 32,0% |
-| 3ª | 4,0% | 3,5% | 13,64% | 2,96% | 43,4% | 32,5% |
-| 4ª | 4,0% | 3,5% | 13,64% | 2,96% | 43,4% | 32,5% |
-| 5ª | 4,0% | 3,5% | 12,82% | 2,78% | 43,4% | 33,5% |
-| 6ª | 35,0% | 15,0% | 16,03% | 3,47% | 30,5% | 0% |
-
----
-
-#### ANEXO IV — Serviços com INSS Patronal
-
-| Faixa RBT12 | Alíq. Nominal | Parc. Dedutível |
-|-------------|--------------|----------------|
-| Até R$ 180.000 | 4,50% | — |
-| R$ 180.001 a R$ 360.000 | 9,00% | R$ 8.100,00 |
-| R$ 360.001 a R$ 720.000 | 10,20% | R$ 12.420,00 |
-| R$ 720.001 a R$ 1.800.000 | 14,00% | R$ 39.780,00 |
-| R$ 1.800.001 a R$ 3.600.000 | 22,00% | R$ 183.780,00 |
-| R$ 3.600.001 a R$ 4.800.000 | 33,00% | R$ 828.000,00 |
+pCBSSN e pIBSSN são o crédito que o cliente do regime regular toma na compra
+(art. 47, § 9º, II). Demonstrar no relatório sempre que houver venda a empresas.
 
 **Atenção — Anexo IV:** o CPP (contribuição previdenciária patronal) **não está incluído** no DAS.
 O INSS patronal deve ser calculado e somado separadamente:
@@ -442,41 +425,6 @@ O INSS patronal deve ser calculado e somado separadamente:
 ```
 INSS Patronal Anexo IV = Folha × 20% (+ RAT/FAP + Terceiros, conforme atividade)
 ```
-
-**Participação por tributo no DAS — Anexo IV:**
-
-| Faixa | IRPJ | CSLL | COFINS | PIS | ISS |
-|-------|------|------|--------|-----|-----|
-| 1ª | 18,8% | 15,2% | 17,67% | 3,83% | 44,5% |
-| 2ª | 19,8% | 15,2% | 20,55% | 4,45% | 40,0% |
-| 3ª | 20,8% | 15,2% | 19,73% | 4,27% | 40,0% |
-| 4ª | 17,8% | 19,2% | 18,90% | 4,10% | 40,0% |
-| 5ª | 18,8% | 19,2% | 18,08% | 3,92% | 40,0% |
-| 6ª | 53,5% | 21,5% | 20,55% | 4,45% | 0% |
-
----
-
-#### ANEXO V — Serviços sem Fator R
-
-| Faixa RBT12 | Alíq. Nominal | Parc. Dedutível |
-|-------------|--------------|----------------|
-| Até R$ 180.000 | 15,50% | — |
-| R$ 180.001 a R$ 360.000 | 18,00% | R$ 4.500,00 |
-| R$ 360.001 a R$ 720.000 | 19,50% | R$ 9.900,00 |
-| R$ 720.001 a R$ 1.800.000 | 20,50% | R$ 17.100,00 |
-| R$ 1.800.001 a R$ 3.600.000 | 23,00% | R$ 62.100,00 |
-| R$ 3.600.001 a R$ 4.800.000 | 30,50% | R$ 540.000,00 |
-
-**Participação por tributo no DAS — Anexo V:**
-
-| Faixa | IRPJ | CSLL | COFINS | PIS | CPP | ISS |
-|-------|------|------|--------|-----|-----|-----|
-| 1ª | 25,0% | 15,0% | 14,10% | 3,05% | 28,85% | 14,0% |
-| 2ª | 23,0% | 15,0% | 14,10% | 3,05% | 27,85% | 17,0% |
-| 3ª | 24,0% | 15,0% | 14,92% | 3,23% | 23,85% | 19,0% |
-| 4ª | 21,0% | 15,0% | 15,74% | 3,41% | 23,85% | 21,0% |
-| 5ª | 23,0% | 12,5% | 14,10% | 3,05% | 23,85% | 23,5% |
-| 6ª | 35,0% | 15,5% | 16,44% | 3,56% | 29,5% | 0% |
 
 ---
 
@@ -540,42 +488,24 @@ IRRF Total = IF(Pró-labore/sóc ≤ 5.000, 0,
 
 ---
 
-### 6. Alíquotas do Lucro Presumido usadas na comparação com o SN
+### 6. Simples Híbrido (opção pelo regime regular do IBS e da CBS)
 
-Quando comparando SN × Lucro Presumido, usar as seguintes alíquotas no LP:
+Optante que exerce a opção do art. 41, § 3º: o DAS recolhe os demais tributos e
+a CBS e o IBS são apurados no regime regular (seção 1 do `Reforma_Metodo_Calculo.md`).
 
-**Tributos sobre receita:**
-
-| Tributo | Alíquota | Base |
-|---------|---------|------|
-| ISS | Informada (2% a 5%) | Receita de Serviços |
-| PIS | 0,65% | Receita Bruta Operacional |
-| COFINS | 3,00% | Receita Bruta Operacional |
-
-**IRPJ sobre receita:**
-
-| Atividade | % Presunção IRPJ | Alíquota | Efetivo s/ receita |
-|-----------|-----------------|---------|-------------------|
-| Serviços | 32% | 15% + adicional | ~4,8% base |
-| Comércio | 8% | 15% + adicional | ~1,2% base |
-
-**CSLL sobre receita:**
-
-| Atividade | % Presunção CSLL | Alíquota | Efetivo s/ receita |
-|-----------|-----------------|---------|-------------------|
-| Serviços | 32% | 9% | ~2,88% |
-| Comércio | 12% | 9% | ~1,08% |
-
-**Adicional IRPJ (mensal):**
 ```
-IF(((Vendas × 8%) + (Serviços × 32%) − 20.000) × 10% > 0,
-   resultado, 0)
+DAS Híbrido = Faturamento × Alíquota Efetiva × (1 − % CBS da faixa − % IBS da faixa)
+CBS Híbrido = CBS Débito − Créditos CBS        (PARTE I, itens 1 e 2)
+IBS Híbrido = IBS Débito − Créditos IBS        (PARTE I, itens 1 e 2)
+Total Híbrido = DAS Híbrido + CBS Híbrido + IBS Híbrido + Total Folha SN
 ```
 
-**INSS Patronal LP:**
-```
-INSS Patronal = Folha × 28,8%
-```
+Crédito ao cliente: CBS e IBS integrais destacados, iguais ao regime regular.
+Saldo credor: mesma regra do Lucro Real.
+
+Comparar o Simples Híbrido com o Simples Nacional sempre que o Simples se aplicar.
+Registrar o efeito no cliente: crédito pelo DAS (pCBSSN + pIBSSN) contra crédito
+integral (CBS + IBS) no Híbrido.
 
 ---
 
@@ -583,26 +513,28 @@ INSS Patronal = Folha × 28,8%
 
 A planilha contempla variantes para casos específicos. Aplicar quando informado pelo usuário:
 
+Percentuais de dedução: os da partilha da faixa na tabela do ano (PARTE III, item 3).
+
 #### Comércio sem ICMS (Anexo I — ST ou Monofásico)
-Deduzir a parcela do ICMS da alíquota efetiva:
 ```
 Alíquota Efetiva s/ ICMS = Alíq. Efetiva × (1 − % ICMS na faixa)
-  Faixas 1ª a 5ª: deduzir 34% (1ª/2ª) ou 33,5% (3ª a 5ª) do DAS
-  Faixa 6ª:       ICMS já zerado na tabela
+  Faixa 6ª: ICMS fora do DAS
 ```
 
-#### Comércio Monofásico (sem PIS/COFINS)
-Aplicar redução adicional sobre PIS/COFINS embutido no DAS conforme participação da faixa.
+#### Comércio Monofásico (sem CBS)
+```
+Alíquota Efetiva s/ CBS = Alíq. Efetiva × (1 − % CBS na faixa)
+```
 
 #### Indústria sem ICMS e Monofásico
 ```
-Alíquota Efetiva = Alíq. Efetiva × (1 − % dedução por faixa)
-  Faixas 1ª a 5ª: deduzir 46% (Sem ICMS e Mono)
-  Faixa 6ª:       deduzir 25,5%
+Alíquota Efetiva = Alíq. Efetiva × (1 − % ICMS na faixa − % CBS na faixa)
 ```
 
 #### Exportação (redução proporcional)
-Para receitas de exportação, a alíquota é reduzida pela parcela de tributos que não incidem sobre exportação, conforme percentual por Anexo e faixa.
+Deduzir da alíquota efetiva as parcelas que não incidem sobre a exportação:
+ICMS ou ISS, CBS e IBS. Exportação direta: fator de receita zero para CBS e IBS
+(seção 5.2 do `Reforma_Metodo_Calculo.md`).
 
 #### Transportes e Telecomunicação (Anexo III misto)
 ```
@@ -632,7 +564,7 @@ Carga Efetiva SN = Total SN / Faturamento Total × 100
 
 | Situação | Regimes comparados |
 |----------|-------------------|
-| RBT12 ≤ R$ 4.800.000 | Lucro Real × Lucro Presumido × Simples Nacional |
+| RBT12 ≤ R$ 4.800.000 | Lucro Real × Lucro Presumido × Simples Nacional × Simples Híbrido |
 | RBT12 > R$ 4.800.000 | Lucro Real × Lucro Presumido |
 
 ### Métricas do comparativo
@@ -643,12 +575,17 @@ Carga Efetiva (%)    = Total Tributos / Faturamento × 100
 Economia             = Total do Regime mais caro − Total do Regime mais barato
 ```
 
+Faturamento: receita sem CBS e IBS (base da comparação em todos os regimes).
+
 ### Conclusão
 
-- Recomendar o regime com menor carga total.
+- Recomendar o regime com menor carga total no ano-base 2027.
+- Informar se a recomendação se mantém na projeção 2027–2033 (PARTE VI) e o ano em que se inverte, quando houver.
 - Quando a diferença for inferior a 5% do total tributado: alertar que a economia não é materialmente relevante.
 - Quando o regime atual já for o mais vantajoso: recomendar manutenção.
 - Para o Simples Nacional: alertar sempre sobre o ponto de virada do Fator R (28%) e sobre a variação de carga entre Anexo III e Anexo V.
+- Simples × Simples Híbrido: informar a proporção de compras com crédito sobre a receita em que o Híbrido passa a ser vantajoso e o efeito no crédito do cliente.
+- Lucro Real × Lucro Presumido: com CBS e IBS iguais nos dois, a diferença vem só de IRPJ, adicional e CSLL.
 
 ---
 
@@ -660,9 +597,11 @@ Antes de calcular, confirmar:
 - Faturamento do período e periodicidade
 - Anexo do Simples (ou dados para calcular Fator R)
 - Receitas por tipo (Vendas / Serviços / Financeira)
+- cClassTrib e redução de CBS/IBS por receita (0% quando tributação integral)
+- Alíquotas de CBS e IBS do ano-base (padrão 11,20% e 0,10% em 2027)
 - Presunções IRPJ e CSLL para Lucro Presumido
 - ICMS, IPI e ISS: confirmar se aplicam antes de zerar
-- Créditos de PIS/COFINS: quais entradas são creditáveis
+- Créditos de CBS/IBS: entradas com crédito e regime do fornecedor (regular ou Simples, com pCBSSN/pIBSSN)
 - Método do Lucro Real (contábil ou margem)
 - Folha, pró-labore e número de sócios
 - Número de meses com faturamento (para proporcionalização do RBT12)
@@ -670,6 +609,39 @@ Antes de calcular, confirmar:
 
 ---
 
-*Manual de Cálculo v10.0 — integra Lucro Real, Lucro Presumido e Simples Nacional*
-*Correções: lucro tributável, base PIS/COFINS LP, crédito ICMS combustível*
+## PARTE VI — PROJEÇÃO 2027–2033
+
+Mesmos dados do ano-base, sem crescimento, salvo cenário pedido. Recalcular cada
+regime em cada ano com os parâmetros abaixo. Valores de 2029 em diante são
+estimativa e aparecem marcados como tal no relatório.
+
+| Ano | CBS | IBS | ICMS e ISS | Tabela do Simples |
+|---|---|---|---|---|
+| 2027 | ref − 0,1 p.p. | 0,10% | 100% | 2027–2028 |
+| 2028 | ref − 0,1 p.p. | 0,10% | 100% | 2027–2028 |
+| 2029 | ref | ref IBS × 10% | 90% | 2029 |
+| 2030 | ref | ref IBS × 20% | 80% | partilha 2030 |
+| 2031 | ref | ref IBS × 30% | 70% | partilha 2031 |
+| 2032 | ref | ref IBS × 40% | 60% | partilha 2032 |
+| 2033 | ref | ref IBS | 0% | partilha 2033 |
+
+Parâmetros padrão (editáveis no dashboard):
+
+| Parâmetro | Valor | Fonte |
+|---|---|---|
+| ref (CBS) | 11,3% | Cálculo do TCU para 2027 (28/10/2026) |
+| ref IBS | 18,7% | Estimativa do Comitê Gestor do IBS (Resolução CGIBS 14/2026) |
+
+Regras:
+
+- ICMS e ISS: alíquota informada × percentual do ano; créditos de ICMS na mesma proporção.
+- Base da CBS e do IBS: receita − ICMS − ISS do ano (seção 2 do `Reforma_Metodo_Calculo.md`).
+- IPI: mesma regra do ano-base (art. 454).
+- IRPJ, CSLL, encargos e Simples: mesmas regras do ano-base.
+- A soma de ref e ref IBS estimada (30,0%) supera o teto de 26,5% da LC 214 (art. 475). Registrar que as alíquotas de 2029 em diante serão revistas.
+
+---
+
+*Manual de Cálculo v11.0 — integra Lucro Real, Lucro Presumido, Simples Nacional e Simples Híbrido*
+*Reforma tributária como regra: CBS e IBS no lugar de PIS e COFINS, Simples Híbrido e projeção 2027–2033*
 *Sem CPP patronal sobre pró-labore no Lucro Real e no Lucro Presumido*

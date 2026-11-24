@@ -1,5 +1,5 @@
 ==================================================
-DADOS PARA PLANEJAMENTO TRIBUTÁRIO (v10.0)
+DADOS PARA PLANEJAMENTO TRIBUTÁRIO (v11.0)
 ==================================================
 
 CONFIGURAÇÃO DO PERÍODO
@@ -32,6 +32,8 @@ IPI médio (%):       ____________  (deixar em branco se não incide)
 ISS médio (%):       ____________  (deixar em branco se não incide)
 Presunção IRPJ (%):  ____________  (8%, 16%, 32% ou 100%)
 Presunção CSLL (%):  ____________  (12% ou 32%)
+cClassTrib:          ____________  (classificação CBS/IBS; em branco = 000001, tributação integral)
+Redução CBS/IBS (%): ____________  (0, 30, 40, 50, 60, 70, 80 ou 100)
 Observações:         ________________________________
 
 --------------------------------------------------
@@ -44,6 +46,8 @@ IPI médio (%):       ____________
 ISS médio (%):       ____________
 Presunção IRPJ (%):  ____________
 Presunção CSLL (%):  ____________
+cClassTrib:          ____________
+Redução CBS/IBS (%): ____________
 Observações:         ________________________________
 
 --------------------------------------------------
@@ -55,14 +59,16 @@ Receita Financeira (se houver)
 Valor:               R$ ____________________________
 
 ==================================================
-ENTRADAS — CUSTOS (com crédito PIS/COFINS/ICMS/IPI)
+ENTRADAS — CUSTOS (com crédito CBS/IBS/ICMS/IPI)
 ==================================================
 
 Entrada 1
 Tipo:                      ________________________________
                            (Compra MP / Embalagens / Fretes MP / Energia / etc.)
 Valor:                     R$ ____________________________
-Gera crédito PIS/COFINS?   ( ) Sim   ( ) Não
+Gera crédito CBS/IBS?      ( ) Sim   ( ) Não
+Fornecedor:                ( ) Regime regular   ( ) Simples Nacional
+pCBSSN / pIBSSN (%):       ____________  (só fornecedor do Simples; em branco = regime regular)
 Crédito ICMS (%):          ____________  (deixar em branco se não gera)
 Crédito IPI (%):           ____________  (deixar em branco se não gera)
 Observações:               ________________________________
@@ -72,7 +78,9 @@ Observações:               ________________________________
 Entrada 2
 Tipo:                      ________________________________
 Valor:                     R$ ____________________________
-Gera crédito PIS/COFINS?   ( ) Sim   ( ) Não
+Gera crédito CBS/IBS?      ( ) Sim   ( ) Não
+Fornecedor:                ( ) Regime regular   ( ) Simples Nacional
+pCBSSN / pIBSSN (%):       ____________  (só fornecedor do Simples; em branco = regime regular)
 Crédito ICMS (%):          ____________
 Crédito IPI (%):           ____________
 Observações:               ________________________________
@@ -82,12 +90,12 @@ Observações:               ________________________________
 (Repetir para cada tipo de entrada com crédito)
 
 ==================================================
-ENTRADAS — DESPESAS (com crédito PIS/COFINS)
+ENTRADAS — DESPESAS (com crédito CBS/IBS)
 ==================================================
 
 Folha de Pagamento
 Valor:                     R$ ____________________________
-Gera crédito PIS/COFINS?   ( ) Não  [folha não gera crédito]
+Gera crédito CBS/IBS?      ( ) Não  [folha não gera crédito]
 
 --------------------------------------------------
 
@@ -96,7 +104,9 @@ Tipo:                      ________________________________
                            (Serviços terceiros / Aluguel / Energia elétrica /
                             Combustível / Conserto / Depreciação / etc.)
 Valor:                     R$ ____________________________
-Gera crédito PIS/COFINS?   ( ) Sim   ( ) Não
+Gera crédito CBS/IBS?      ( ) Sim   ( ) Não
+Fornecedor:                ( ) Regime regular   ( ) Simples Nacional
+pCBSSN / pIBSSN (%):       ____________  (só fornecedor do Simples; em branco = regime regular)
 Observações:               ________________________________
 
 --------------------------------------------------
@@ -104,7 +114,9 @@ Observações:               ________________________________
 Despesa 2
 Tipo:                      ________________________________
 Valor:                     R$ ____________________________
-Gera crédito PIS/COFINS?   ( ) Sim   ( ) Não
+Gera crédito CBS/IBS?      ( ) Sim   ( ) Não
+Fornecedor:                ( ) Regime regular   ( ) Simples Nacional
+pCBSSN / pIBSSN (%):       ____________  (só fornecedor do Simples; em branco = regime regular)
 Observações:               ________________________________
 
 --------------------------------------------------
@@ -140,6 +152,17 @@ Método de Apuração:
   [ ] Margem Informada    →  Margem (%): ____________
 
 ==================================================
+REFORMA TRIBUTÁRIA (ano-base 2027 e projeção)
+==================================================
+
+Alíquota CBS 2027 (%):              ____________  (padrão 11,20% = referência 11,3% − 0,1)
+Alíquota IBS 2027 (%):              ____________  (padrão 0,10%)
+Referência CBS para a projeção (%): ____________  (padrão 11,3%, TCU 28/10/2026)
+Referência IBS para a projeção (%): ____________  (padrão 18,7%, estimativa CGIBS)
+Vendas a empresas do regime regular (% da receita): ____________
+  (define o peso do crédito ao cliente na comparação Simples × Híbrido)
+
+==================================================
 PARÂMETROS DO SIMPLES NACIONAL
 ==================================================
 
@@ -162,6 +185,8 @@ Variantes (marcar se aplicável):
   [ ] Receitas de exportação
   [ ] Anexo IV (INSS Patronal separado)
   [ ] Transportes e Telecomunicação
+
+Simples Híbrido (CBS e IBS no regime regular): comparado sempre.
 
 Observações SN:              ________________________________
 
@@ -199,4 +224,4 @@ FORMATO DO RELATÓRIO
 
 ---
 
-*Template de Coleta v10.0*
+*Template de Coleta v11.0*

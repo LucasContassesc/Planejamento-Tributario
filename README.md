@@ -1,4 +1,4 @@
-# Planejamento Tributário v10.0 — versão VS Code
+# Planejamento Tributário v11.0 — versão VS Code
 
 Base técnica para análises comparativas de regimes tributários, na variante de
 execução local (VS Code / Claude Code).
@@ -20,7 +20,7 @@ execução local (VS Code / Claude Code).
 ├── MEMORIA_PROJETO.md
 ├── PREFERENCIAS_USUARIO.md
 ├── Template_Planejamento_Tributario.xlsx
-├── Reforma Tributaria/              18 arquivos .md, lidos sob demanda
+├── Reforma Tributaria/              19 arquivos .md, lidos sob demanda
 └── Entregaveis/                     dashboard HTML gerado
 ```
 
@@ -47,7 +47,7 @@ Alteração de caminho ou de ferramenta atinge apenas a versão correspondente.
 
 ## Versionamento
 
-Todos os arquivos compartilham a mesma versão (v10.0). Uma alteração em qualquer
+Todos os arquivos compartilham a mesma versão (v11.0). Uma alteração em qualquer
 regra sobe a versão de todo o conjunto, nas duas variantes, mesmo nos arquivos
 sem mudança de conteúdo. Isso evita comparar manuais de versões distintas.
 
@@ -56,6 +56,17 @@ sem mudança de conteúdo. Isso evita comparar manuais de versões distintas.
 - Python 3 com `openpyxl` (leitura do template de coleta)
 - Poppler (`pdftoppm`, `pdftotext`) para leitura de PDF
 - Node.js (opcional) para conferir o `calcular()` do dashboard contra o cálculo de referência
+
+## Alterações na v11.0
+
+- Reforma tributária passa a ser regra de todo planejamento: ano-base 2027, com CBS e IBS no lugar de PIS e COFINS, e projeção 2027–2033.
+- Novo arquivo `Reforma Tributaria/Reforma_Metodo_Calculo.md`: método de cálculo da CBS, do IBS e do Imposto Seletivo extraído das calculadoras oficiais da Receita Federal (`calculadora-rtc-regime-regular` 1.7.2 e `calculadora-rtc-simples-nacional` 1.0.2, base V0073). Lido em todo planejamento junto com o `Reforma_Indice.md`.
+- `MANUAL_CALCULO.md`: regra-base da reforma (CBS 11,20% e IBS 0,10% em 2027; IPI zero, art. 454); CBS e IBS não cumulativos no Lucro Real e no Lucro Presumido, com crédito por regime do fornecedor (art. 47, § 9º); tabelas do Simples por referência ao arquivo dos Anexos da LC 214; novo regime comparado, Simples Híbrido; Parte VI, projeção 2027–2033 (referência CBS 11,3%, TCU; referência IBS 18,7%, estimativa CGIBS).
+- `PROMPT_MESTRE.md` e `PROMPT_OPERACIONAL.md`: quatro regimes quando o Simples se aplica, validações de CBS/IBS, projeção obrigatória, acionamento da reforma em todo planejamento.
+- `MODELO_RELATORIO.md`: CBS e IBS nas abas de regime e no Comparativo; Simples Híbrido na aba do Simples; nova aba "Projeção 2027–2033"; campos editáveis de alíquotas de CBS/IBS, cClassTrib e regime do fornecedor.
+- Template de coleta (`.md` e `.xlsx`): cClassTrib e redução por receita, regime do fornecedor e pCBSSN/pIBSSN por entrada, seção de parâmetros da reforma.
+- `MEMORIA_PROJETO.md`: crédito ao cliente pela reforma substitui a regra da ADI RFB 15/2007 a partir de 2027; CBS e IBS no Lucro Presumido iguais ao Lucro Real.
+- Arquivos com alteração de conteúdo: todos, exceto `MANUAL_CREDITO_PRESUMIDO.md`, `MANUAL_CUSTO_EMPREGADO.md` e `PREFERENCIAS_USUARIO.md`, que mudaram apenas de versão.
 
 ## Alterações na v10.0
 

@@ -1,4 +1,4 @@
-# MODELO PADRÃO DE RELATÓRIO TRIBUTÁRIO (v10.0)
+# MODELO PADRÃO DE RELATÓRIO TRIBUTÁRIO (v11.0)
 
 > **REGRA VISUAL ABSOLUTA:**
 > O dashboard HTML abre **sempre no tema Claro** (`#F5F6F8`). O tema Escuro existe somente como opção do botão de tema. O PDF do dashboard é sempre gerado no tema Claro.
@@ -24,16 +24,21 @@ Quando SN não se aplica (RBT12 > R$ 4.800.000):
   3. Lucro Real
   4. Lucro Presumido
   5. Comparativo
-  6. Memória de Cálculo
+  6. Projeção 2027–2033
+  7. Memória de Cálculo
 
 Quando SN se aplica (RBT12 ≤ R$ 4.800.000):
   1. Painel
   2. Resumo Executivo
   3. Lucro Real
   4. Lucro Presumido
-  5. Simples Nacional
+  5. Simples Nacional (inclui o Simples Híbrido)
   6. Comparativo
-  7. Memória de Cálculo
+  7. Projeção 2027–2033
+  8. Memória de Cálculo
+
+Ano-base de todas as abas, exceto a Projeção: 2027 (reforma tributária, CBS e
+IBS no lugar de PIS e COFINS). O BLOCO 1 exibe "Ano-base 2027 · CBS x% · IBS y%".
 
 Navegação por abas no topo, abaixo do BLOCO 1 (TOPBAR): botões com role="tab",
 aria-selected e aria-controls; painéis com role="tabpanel". Aba inicial: Painel.
@@ -68,6 +73,8 @@ Painel com:
 - Total Lucro Real + Carga Efetiva
 - Total Lucro Presumido + Carga Efetiva
 - Total Simples Nacional + Carga Efetiva (quando aplicável)
+- Total Simples Híbrido + Carga Efetiva (quando aplicável)
+- Alíquotas de CBS e IBS do ano-base e regime recomendado em 2033 (da Projeção)
 - Regime Recomendado
 - Economia Estimada (R$ e %)
 
@@ -83,17 +90,18 @@ Bloco de conclusão destacado:
 ----------------------------------------------
 
 SAÍDAS:
-- Receita por tipo | Valor | PIS Débito | COFINS Débito | ICMS Débito | IPI Débito | ISS
+- Receita por tipo | Valor | cClassTrib e redução | Base CBS/IBS | CBS Débito | IBS Débito | ICMS Débito | IPI Débito | ISS
 
 ENTRADAS — CUSTOS:
-- Entrada por tipo | Valor | Crédito PIS | Crédito COFINS | Crédito ICMS | Crédito IPI
+- Entrada por tipo | Valor | Fornecedor (regular ou Simples) | Crédito CBS | Crédito IBS | Crédito ICMS | Crédito IPI
 
 ENTRADAS — DESPESAS:
-- Despesa por tipo | Valor | Crédito PIS | Crédito COFINS
+- Despesa por tipo | Valor | Fornecedor | Crédito CBS | Crédito IBS
 
 APURAÇÃO:
-- PIS Débito / Créditos PIS / PIS Líquido
-- COFINS Débito / Créditos COFINS / COFINS Líquido
+- CBS Débito / Créditos CBS / CBS Líquida
+- IBS Débito / Créditos IBS / IBS Líquido
+- Saldo credor de CBS/IBS (quando houver), fora do total
 - ICMS Débito / Créditos ICMS / ICMS Líquido
 - IPI Débito / Créditos IPI / IPI Líquido
 - ISS
@@ -108,9 +116,10 @@ APURAÇÃO:
 ----------------------------------------------
 
 TRIBUTOS INDIRETOS:
-- PIS (Receita × 0,65%)
-- COFINS (Receita × 3,00%)
+- CBS Líquida / IBS Líquido (regime regular, mesmos do Lucro Real)
 - ICMS Líquido / IPI Líquido / ISS (mesmos do Lucro Real)
+- Nota: "Em 2027 o Lucro Presumido apura CBS e IBS no regime não cumulativo."
+
 
 BASE E IRPJ por tipo de receita:
 - Vendas × 8% | Serviços × 32% | Financeira × 100%
@@ -154,6 +163,16 @@ CÁLCULO DO DAS:
 - Faturamento do período
 - Alíquota Efetiva = (RBT12 × Alíq. Nominal − Parc. Ded.) / RBT12
 - DAS = Faturamento × Alíquota Efetiva
+- Partilha da faixa (tabela 2027 do Reforma_LC214_Anexos_Simples_Nacional)
+- pCBSSN e pIBSSN = Alíquota Efetiva × % CBS e % IBS da faixa
+- Crédito que o cliente do regime regular toma: Faturamento × (pCBSSN + pIBSSN)
+
+SIMPLES HÍBRIDO:
+- DAS Híbrido = Faturamento × Alíquota Efetiva × (1 − % CBS − % IBS)
+- CBS e IBS pelo regime regular: débitos, créditos e saldo (mesmo quadro do Lucro Real)
+- Total Híbrido e carga efetiva
+- Comparação Simples × Híbrido: diferença de custo para a empresa e diferença de
+  crédito para o cliente
 
 VARIANTES (quando informadas):
 - Tabela demonstrando dedução de ICMS (ST/monofásico)
@@ -173,6 +192,7 @@ TOTAL SIMPLES NACIONAL:
 - INSS Patronal (Anexo IV, se aplicável)
 - Total SN
 - Carga Efetiva (%)
+- Total Simples Híbrido e Carga Efetiva (%)
 
 ----------------------------------------------
 6 (ou 5). ABA: COMPARATIVO
@@ -180,25 +200,26 @@ TOTAL SIMPLES NACIONAL:
 
 Tabela executiva com todos os regimes analisados:
 
-| Tributo | Lucro Real | Lucro Presumido | Simples Nacional* |
-|---------|-----------|----------------|-----------------|
-| PIS | R$ | R$ | — |
-| COFINS | R$ | R$ | — |
-| ICMS Líquido | R$ | R$ | — |
-| IPI Líquido | R$ | R$ | — |
-| ISS | R$ | R$ | — |
-| IRPJ | R$ | R$ | — |
-| Adicional IRPJ | R$ | R$ | — |
-| CSLL | R$ | R$ | — |
-| DAS | — | — | R$ |
-| INSS Pró-labore | R$ | R$ | R$ |
-| IRRF Pró-labore | R$ | R$ | R$ |
-| Encargos | R$ | R$ | R$* |
-| CPRB | R$ | R$ | — |
-| **Total** | **R$** | **R$** | **R$** |
-| **Carga Efetiva** | **%** | **%** | **%** |
+| Tributo | Lucro Real | Lucro Presumido | Simples Nacional* | Simples Híbrido* |
+|---------|-----------|----------------|-----------------|-----------------|
+| CBS | R$ | R$ | — | R$ |
+| IBS | R$ | R$ | — | R$ |
+| ICMS Líquido | R$ | R$ | — | — |
+| IPI Líquido | R$ | R$ | — | — |
+| ISS | R$ | R$ | — | — |
+| IRPJ | R$ | R$ | — | — |
+| Adicional IRPJ | R$ | R$ | — | — |
+| CSLL | R$ | R$ | — | — |
+| DAS | — | — | R$ | R$ |
+| INSS Pró-labore | R$ | R$ | R$ | R$ |
+| IRRF Pró-labore | R$ | R$ | R$ | R$ |
+| Encargos | R$ | R$ | R$* | R$* |
+| CPRB | R$ | R$ | — | — |
+| **Total** | **R$** | **R$** | **R$** | **R$** |
+| **Carga Efetiva** | **%** | **%** | **%** | **%** |
+| Crédito de CBS/IBS ao cliente | R$ | R$ | R$ | R$ |
 
-*Coluna SN omitida quando RBT12 > R$ 4.800.000
+*Colunas SN e Híbrido omitidas quando RBT12 > R$ 4.800.000
 *Encargos SN: INSS Patronal somente para Anexo IV
 
 Indicadores:
@@ -227,6 +248,14 @@ FATOR R (quando SN for analisado com Serviços):
 - Ponto de virada: Fator R de 28%
 - Impacto de mudar de Anexo: R$ [diferença]
 
+SIMPLES × SIMPLES HÍBRIDO (quando SN for analisado):
+- Diferença de custo, diferença de crédito ao cliente e proporção de compras
+  sobre a receita em que o Híbrido passa a ser vantajoso
+
+REFORMA TRIBUTÁRIA:
+- Alíquotas de CBS e IBS usadas e fonte
+- Recomendação na Projeção 2027–2033 e ano de inversão, quando houver
+
 IMPACTO DA REGRA 2026:
 - [Valor da majoração e efeito no resultado do LP]
 
@@ -253,7 +282,23 @@ Critérios:
 
 
 ----------------------------------------------
-7 (ou 6). ABA: MEMÓRIA DE CÁLCULO
+7 (ou 6). ABA: PROJEÇÃO 2027–2033
+----------------------------------------------
+
+Recalcula cada regime em cada ano com os parâmetros da PARTE VI do
+`MANUAL_CALCULO.md` e os dados salvos.
+
+- Tabela: Ano | CBS | IBS | % ICMS/ISS | Total por regime | Regime vencedor
+- Linhas de 2029 em diante com a tag "estimativa"
+- Gráfico de linhas: total por regime ao longo dos anos, vencedor de cada ano
+  destacado em --good
+- Campos da Memória de Cálculo "Alíquota de referência da CBS" e "Alíquota de
+  referência do IBS" alteram a Projeção no recálculo
+- Nota: fonte dos parâmetros (TCU 28/10/2026; CGIBS, Resolução 14/2026) e aviso
+  de que a soma estimada supera o teto de 26,5% (art. 475, § 11)
+
+----------------------------------------------
+8 (ou 7). ABA: MEMÓRIA DE CÁLCULO
 ----------------------------------------------
 
 Aba de edição dos dados e de demonstração de cada cálculo, com o mesmo efeito de
@@ -263,9 +308,11 @@ linhas que dependem dele.
 GRUPOS DE CAMPOS (um bloco por grupo, nesta ordem):
 1. Período: período, número de períodos, regime atual
 2. Receitas: valor por tipo (vendas, serviços, financeira), devoluções, RBT12
-3. Tributos sobre a receita: alíquotas de ICMS, IPI e ISS por tipo de receita
-4. Entradas e créditos: custos e despesas por tipo, créditos de PIS/COFINS,
-   ICMS e IPI
+3. Tributos sobre a receita: alíquotas de ICMS, IPI e ISS por tipo de receita;
+   cClassTrib e redução de CBS/IBS por tipo de receita; alíquotas de CBS e IBS do
+   ano-base; alíquotas de referência da CBS e do IBS da Projeção
+4. Entradas e créditos: custos e despesas por tipo, fornecedor (regime regular
+   ou Simples, com pCBSSN e pIBSSN), créditos de CBS/IBS, ICMS e IPI
 5. Lucro Real: método (resultado contábil ou margem) e margem informada
 6. Folha: folha de empregados, pró-labore por sócio, número de sócios, CPRB
 7. Simples Nacional: anexo, folha dos 12 meses para o Fator R, variantes
@@ -275,8 +322,10 @@ GRUPOS DE CAMPOS (um bloco por grupo, nesta ordem):
 Campos editáveis: somente dados do cliente (valores, alíquotas informadas,
 margem, folha, sócios, retenções).
 Campos somente leitura: parâmetros legais do `MANUAL_CALCULO.md` (alíquotas
-de PIS/COFINS, IRPJ, adicional, CSLL, presunções, limite e majoração da Regra
-2026, tabelas do Simples, 28,8% de encargos, tabela do IRRF). Exibidos com a
+de IRPJ, adicional, CSLL, presunções, limite e majoração da Regra 2026,
+tabelas e partilha do Simples por ano, percentuais de ICMS/ISS e IBS da
+transição, 28,8% de encargos, tabela do IRRF). Alíquotas de CBS e IBS são
+editáveis: padrão do manual, alteradas quando o Senado ou o usuário fixar outra. Exibidos com a
 tag "parâmetro legal".
 
 Cada campo editável:
@@ -294,7 +343,8 @@ Linhas de cálculo:
 - Abaixo de cada grupo, tabela "Memória" com: descrição | fórmula com os valores
   (ex.: "R$ 500.000,00 × 8% × 15%") | resultado
 - Cobertura: todas as etapas do `MANUAL_CALCULO.md` usadas no caso — débitos,
-  créditos e saldos de PIS, COFINS, ICMS, IPI e ISS; bases, IRPJ, adicional e
+  créditos e saldos de CBS, IBS, ICMS, IPI e ISS; DAS do Simples Híbrido;
+  projeção por ano; bases, IRPJ, adicional e
   CSLL de LR e LP; Regra 2026; Fator R, faixa, alíquota efetiva e DAS; encargos,
   CPRB, INSS e IRRF sobre pró-labore; totais e carga efetiva por regime
 - Recalculadas a cada digitação (evento input) a partir do rascunho, como no Excel
@@ -520,7 +570,7 @@ var(--token). Os hex citados nos blocos abaixo aparecem só nesta tabela.
 | --warn-soft | #FFFAEB | #4E1D09 | Fundo do alerta e da tag "alterado" |
 | --warn-line | #FEDF89 | #93370D | Borda do alerta |
 | --c-das | #F79009 | #FDB022 | Segmento DAS |
-| --c-pis | #4E5BA6 | #8098F9 | Segmento PIS e COFINS |
+| --c-pis | #4E5BA6 | #8098F9 | Segmento CBS e IBS |
 | --c-icms | #7A5AF8 | #A48AFB | Segmento ICMS |
 | --c-ipi | #DD2590 | #F670C7 | Segmento IPI |
 | --c-iss | #2E90FA | #53B1FD | Segmento ISS |
@@ -688,7 +738,7 @@ BLOCO 4 — COMPOSIÇÃO DA CARGA + DIFERENÇAS
   (quebra de linha abaixo de 760px)
 - Legenda: um item por grupo de tributo presente em algum regime; quadrado 12px
   raio 3px na cor do segmento + nome 14px --ink-2
-- Grupos de segmento, nesta ordem: DAS; PIS e COFINS; ICMS; IPI; ISS; IRPJ e CSLL
+- Grupos de segmento, nesta ordem: DAS; CBS e IBS; ICMS; IPI; ISS; IRPJ e CSLL
   (IRPJ + adicional + CSLL); CPRB; Encargos e pró-labore (encargos sobre folha +
   INSS e IRRF sobre pró-labore + INSS patronal do Anexo IV). Grupo com valor zero
   em todos os regimes: omitido da legenda e das barras
@@ -829,7 +879,9 @@ Cálculo e interatividade:
     volta aos valores do planejamento
 21. Valor inválido bloqueia o salvamento e mostra a mensagem no campo
 22. Alteração que cruza R$ 4.800.000 de RBT12 ou 28% de Fator R inclui ou omite
-    SN, Fator R e anexo corretamente
+    SN, Simples Híbrido, Fator R e anexo corretamente
+22-A. Projeção: 2027 igual ao ano-base; alterar a alíquota de referência
+    recalcula todos os anos; linhas de 2029 em diante com a tag "estimativa"
 23. Nenhum alert(), confirm() ou prompt() no código
 
 Impressão:
@@ -848,7 +900,7 @@ Instrução técnica:
   única Barlow.
 - Dados de entrada embutidos em JSON; resultados sempre produzidos por calcular().
 - Omitir tributos com valor zero.
-- Omitir aba e blocos do SN quando RBT12 > R$ 4.800.000.
+- Omitir aba e blocos do SN e do Simples Híbrido quando RBT12 > R$ 4.800.000.
 - Omitir bloco do Fator R quando atividade não for Serviços.
 - Montar o HTML por concatenação de strings (sem f-string com `${}`). O
   JavaScript do dashboard também usa concatenação, sem template literals.
@@ -857,4 +909,4 @@ Instrução técnica:
 
 ==================================================
 
-*Modelo de Relatório v10.0*
+*Modelo de Relatório v11.0*
