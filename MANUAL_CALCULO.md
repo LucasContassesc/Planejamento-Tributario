@@ -1,4 +1,4 @@
-# MANUAL DE CÁLCULO TRIBUTÁRIO (v11.0)
+# MANUAL DE CÁLCULO TRIBUTÁRIO (v11.1)
 ### Referência técnica — fórmulas extraídas das planilhas
 
 ---
@@ -336,17 +336,24 @@ Parcela dentro do limite = MIN(Receita do tipo, Limite)
 Parcela excedente        = MAX(0, Receita do tipo − Limite)
 
 Base IRPJ normal   = Parcela dentro do limite × Presunção normal
-Base IRPJ majorada = Parcela excedente × (Presunção × 1,10)
+Base majorada = Parcela excedente × (Presunção × Fator)
+
+Fator = 1,10 em 2026 (LC 224/2025)
+Fator = 1,20 a partir de 2027 (LC 239/2026, substitui o 1,10)
 ```
 
 **Presunções majoradas:**
 
-| Original | Majorada |
-|----------|---------|
-| 8% | 8,8% |
-| 12% | 13,2% |
-| 16% | 17,6% |
-| 32% | 35,2% |
+| Original | 2026 (+10%, LC 224/2025) | A partir de 2027 (+20%, LC 239/2026) |
+|----------|---------|---------|
+| 8% | 8,8% | 9,6% |
+| 12% | 13,2% | 14,4% |
+| 16% | 17,6% | 19,2% |
+| 32% | 35,2% | 38,4% |
+
+**Vigência do fator 1,20 (LC 239/2026, publicada em 24/11/2026, art. 4º):**
+
+IRPJ e CSLL a partir de 01/01/2027. Limite de R$ 5.000.000,00 anual mantido.
 
 ---
 
@@ -642,6 +649,6 @@ Regras:
 
 ---
 
-*Manual de Cálculo v11.0 — integra Lucro Real, Lucro Presumido, Simples Nacional e Simples Híbrido*
+*Manual de Cálculo v11.1 — integra Lucro Real, Lucro Presumido, Simples Nacional e Simples Híbrido*
 *Reforma tributária como regra: CBS e IBS no lugar de PIS e COFINS, Simples Híbrido e projeção 2027–2033*
 *Sem CPP patronal sobre pró-labore no Lucro Real e no Lucro Presumido*

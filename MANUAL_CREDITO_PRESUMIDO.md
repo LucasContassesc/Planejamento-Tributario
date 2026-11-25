@@ -1,4 +1,4 @@
-# MANUAL DE CÁLCULO — CRÉDITO PRESUMIDO · TTD/SC (v11.0)
+# MANUAL DE CÁLCULO — CRÉDITO PRESUMIDO · TTD/SC (v11.1)
 ### Referência técnica — fórmulas extraídas da planilha de apuração
 
 ---
@@ -341,5 +341,5 @@ em linha separada. Nunca embutir no total sem memória de cálculo.
 
 ---
 
-*Manual de Crédito Presumido v11.0 — TTD E-Commerce, Têxtil e Reciclado*
+*Manual de Crédito Presumido v11.1 — TTD E-Commerce, Têxtil e Reciclado*
 *Fórmulas extraídas da planilha Apuração_Crédito_Presumido.xlsx*

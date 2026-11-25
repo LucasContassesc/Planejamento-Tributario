@@ -1,5 +1,5 @@
 ==================================================
-DADOS PARA PLANEJAMENTO TRIBUTÁRIO (v11.0)
+DADOS PARA PLANEJAMENTO TRIBUTÁRIO (v11.1)
 ==================================================
 
 CONFIGURAÇÃO DO PERÍODO
@@ -224,4 +224,4 @@ FORMATO DO RELATÓRIO
 
 ---
 
-*Template de Coleta v11.0*
+*Template de Coleta v11.1*

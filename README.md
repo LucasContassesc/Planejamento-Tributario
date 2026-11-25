@@ -1,4 +1,4 @@
-# Planejamento Tributário v11.0 — versão VS Code
+# Planejamento Tributário v11.1 — versão VS Code
 
 Base técnica para análises comparativas de regimes tributários, na variante de
 execução local (VS Code / Claude Code).
@@ -47,7 +47,7 @@ Alteração de caminho ou de ferramenta atinge apenas a versão correspondente.
 
 ## Versionamento
 
-Todos os arquivos compartilham a mesma versão (v11.0). Uma alteração em qualquer
+Todos os arquivos compartilham a mesma versão (v11.1). Uma alteração em qualquer
 regra sobe a versão de todo o conjunto, nas duas variantes, mesmo nos arquivos
 sem mudança de conteúdo. Isso evita comparar manuais de versões distintas.
 
@@ -57,7 +57,7 @@ sem mudança de conteúdo. Isso evita comparar manuais de versões distintas.
 - Poppler (`pdftoppm`, `pdftotext`) para leitura de PDF
 - Node.js (opcional) para conferir o `calcular()` do dashboard contra o cálculo de referência
 
-## Alterações na v11.0
+## Alterações na v11.1
 
 - Reforma tributária passa a ser regra de todo planejamento: ano-base 2027, com CBS e IBS no lugar de PIS e COFINS, e projeção 2027–2033.
 - Novo arquivo `Reforma Tributaria/Reforma_Metodo_Calculo.md`: método de cálculo da CBS, do IBS e do Imposto Seletivo extraído das calculadoras oficiais da Receita Federal (`calculadora-rtc-regime-regular` 1.7.2 e `calculadora-rtc-simples-nacional` 1.0.2, base V0073). Lido em todo planejamento junto com o `Reforma_Indice.md`.

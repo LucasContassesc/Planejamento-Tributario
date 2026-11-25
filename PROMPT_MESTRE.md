@@ -1,4 +1,4 @@
-# PROMPT MESTRE — PLANEJAMENTO TRIBUTÁRIO (v11.0)
+# PROMPT MESTRE — PLANEJAMENTO TRIBUTÁRIO (v11.1)
 ### Carregado pelo `CLAUDE.md` na raiz do repositório
 
 ---
@@ -193,14 +193,18 @@ ICMS, IPI e ISS: mesmos valores líquidos do Lucro Real
 
 Limites: Mensal R$ 416.666,67 / Trimestral R$ 1.250.000 / Anual R$ 5.000.000
 
-Sobre a parcela excedente ao limite, majorar a presunção em 10%:
+Sobre a parcela excedente ao limite, majorar a presunção: +10% em 2026 (LC 224/2025); +20% a partir de 2027 (LC 239/2026):
 
-| Original | Majorada |
-|----------|---------|
-| 8% | 8,8% |
-| 12% | 13,2% |
-| 16% | 17,6% |
-| 32% | 35,2% |
+| Original | 2026 (+10%, LC 224/2025) | A partir de 2027 (+20%, LC 239/2026) |
+|----------|---------|---------|
+| 8% | 8,8% | 9,6% |
+| 12% | 13,2% | 14,4% |
+| 16% | 17,6% | 19,2% |
+| 32% | 35,2% | 38,4% |
+
+**Vigência do fator 1,20 (LC 239/2026, publicada em 24/11/2026, art. 4º):**
+
+IRPJ e CSLL a partir de 01/01/2027. Limite de R$ 5.000.000,00 anual mantido.
 
 Demonstrar sempre: receita dentro/fora do limite, bases normais e majoradas, IRPJ e CSLL normais e majorados, adicional e impacto financeiro.
 
@@ -321,4 +325,4 @@ Detalhamento completo de tokens, fontes e impressão no Modelo de Relatório.
 
 ---
 
-*Prompt Mestre v11.0*
+*Prompt Mestre v11.1*

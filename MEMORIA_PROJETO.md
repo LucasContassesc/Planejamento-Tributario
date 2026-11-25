@@ -1,4 +1,4 @@
-# MEMÓRIA DO PROJETO (v11.0)
+# MEMÓRIA DO PROJETO (v11.1)
 
 *(Conteúdo derivado de conversas anteriores. Escopo limitado a este repositório.)*
 
@@ -14,7 +14,7 @@ Perfis de cliente já encontrados: empresas de comércio varejista (revenda de m
 
 Trabalho ativo envolve análises multirregime de complexidade crescente:
 
-- **Reforma tributária é regra** desde a v11.0: todo planejamento usa ano-base 2027 (CBS 11,20% e IBS 0,10% por padrão, no lugar de PIS/COFINS) e projeção 2027–2033, pelo método das calculadoras oficiais da Receita Federal (`Reforma_Metodo_Calculo.md`)
+- **Reforma tributária é regra** desde a v11.1: todo planejamento usa ano-base 2027 (CBS 11,20% e IBS 0,10% por padrão, no lugar de PIS/COFINS) e projeção 2027–2033, pelo método das calculadoras oficiais da Receita Federal (`Reforma_Metodo_Calculo.md`)
 - Modelagem de cenários de crescimento testando os limites de elegibilidade do Simples Nacional (limites de RBT12, sublimites estaduais)
 - Simples Híbrido — DAS sem a parcela de CBS e IBS, com CBS e IBS no regime regular — comparado sempre que o Simples se aplica
 
@@ -28,7 +28,7 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 - **Ponto de indiferença da CBS** entre tratamento não cumulativo e cumulativo fica em torno de 60% de compras sobre receita no comércio
 - **Metodologia de projeção do RBT12**: usar base recorrente (base × fator de crescimento), não receita incremental aditiva
 - **Vantagem do Lucro Real** em negócios de CMV alto depende de as compras igualarem ou aproximarem o CMV (premissa de estabilidade de estoque deve ser sinalizada)
-- **Regra 2026**: majoração das presunções de IRPJ/CSLL aplica-se à receita acima do limite anual de R$ 5M, modelada em separado; Regra 2026 e adicional de IRPJ sempre verificados nas análises de LP
+- **Regra 2026**: majoração das presunções de IRPJ/CSLL aplica-se à receita acima do limite anual de R$ 5M (fator 1,10 em 2026; 1,20 a partir de 01/01/2027 pela LC 239/2026, IRPJ e CSLL), modelada em separado; Regra 2026 e adicional de IRPJ sempre verificados nas análises de LP
 - **Margem informada pelo usuário é lucro líquido após IRPJ, adicional e CSLL**: converter para lucro tributável por grossing up (÷ 0,76) antes de calcular os tributos do Lucro Real
 - **Sem CPP patronal sobre pró-labore no Lucro Real e no Lucro Presumido**: premissa do modelo é pró-labore não obrigatório no regime normal; encargos de 28,8% incidem só sobre a folha de empregados
 - **CBS e IBS no Lucro Presumido**: regime regular não cumulativo, iguais ao Lucro Real; a diferença entre LR e LP fica em IRPJ, adicional e CSLL
@@ -64,4 +64,4 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 
 ---
 
-*Memória do Projeto v11.0*
+*Memória do Projeto v11.1*

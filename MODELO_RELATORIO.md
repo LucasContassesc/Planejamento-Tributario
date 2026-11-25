@@ -1,4 +1,4 @@
-# MODELO PADRÃO DE RELATÓRIO TRIBUTÁRIO (v11.0)
+# MODELO PADRÃO DE RELATÓRIO TRIBUTÁRIO (v11.1)
 
 > **REGRA VISUAL ABSOLUTA:**
 > O dashboard HTML abre **sempre no tema Claro** (`#F5F6F8`). O tema Escuro existe somente como opção do botão de tema. O PDF do dashboard é sempre gerado no tema Claro.
@@ -124,16 +124,16 @@ TRIBUTOS INDIRETOS:
 BASE E IRPJ por tipo de receita:
 - Vendas × 8% | Serviços × 32% | Financeira × 100%
 - Devoluções deduzidas com presunção correspondente
-- Excedente Vendas Regra 2026 × 8,8%
-- Excedente Serviços Regra 2026 × 35,2%
+- Excedente Vendas Regra 2026 × 8,8% (2026) / 9,6% (a partir de 2027)
+- Excedente Serviços Regra 2026 × 35,2% (2026) / 38,4% (a partir de 2027)
 - Adicional IRPJ | Retenções | Antecipações
 - IRPJ Total Líquido
 
 BASE E CSLL por tipo de receita:
 - Vendas × 12% | Serviços × 32% | Financeira × 100%
 - Devoluções deduzidas
-- Excedente Vendas Regra 2026 × 13,2%
-- Excedente Serviços Regra 2026 × 35,2%
+- Excedente Vendas Regra 2026 × 13,2% (2026) / 14,4% (a partir de 2027)
+- Excedente Serviços Regra 2026 × 35,2% (2026) / 38,4% (a partir de 2027)
 - Retenções | Antecipações
 - CSLL Total Líquido
 
@@ -909,4 +909,4 @@ Instrução técnica:
 
 ==================================================
 
-*Modelo de Relatório v11.0*
+*Modelo de Relatório v11.1*
