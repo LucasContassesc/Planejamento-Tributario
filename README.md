@@ -1,4 +1,4 @@
-# Planejamento Tributário v11.1 — versão VS Code
+# Planejamento Tributário v11.2 — versão VS Code
 
 Base técnica para análises comparativas de regimes tributários, na variante de
 execução local (VS Code / Claude Code).
@@ -47,7 +47,7 @@ Alteração de caminho ou de ferramenta atinge apenas a versão correspondente.
 
 ## Versionamento
 
-Todos os arquivos compartilham a mesma versão (v11.1). Uma alteração em qualquer
+Todos os arquivos compartilham a mesma versão (v11.2). Uma alteração em qualquer
 regra sobe a versão de todo o conjunto, nas duas variantes, mesmo nos arquivos
 sem mudança de conteúdo. Isso evita comparar manuais de versões distintas.
 
@@ -56,6 +56,11 @@ sem mudança de conteúdo. Isso evita comparar manuais de versões distintas.
 - Python 3 com `openpyxl` (leitura do template de coleta)
 - Poppler (`pdftoppm`, `pdftotext`) para leitura de PDF
 - Node.js (opcional) para conferir o `calcular()` do dashboard contra o cálculo de referência
+
+## Alterações na v11.2
+
+- Correção do IPI em 2027: a alíquota da TIPI é mantida. O art. 454 da LC 214 zera só os produtos com alíquota inferior a 6,5% na TIPI de 31/12/2023 ligados à Zona Franca de Manaus (industrializados lá em 2024 ou com projeto aprovado pela Suframa), conforme lista do Poder Executivo. A v11.1 tratava o IPI como zero para todos os produtos, exceto ZFM.
+- Arquivos com alteração de conteúdo: `MANUAL_CALCULO.md`, `PROMPT_MESTRE.md`, `MEMORIA_PROJETO.md` e `README.md`. Os demais mudaram apenas de versão.
 
 ## Alterações na v11.1
 

@@ -1,4 +1,4 @@
-# MODELO PADRÃO DE RELATÓRIO TRIBUTÁRIO (v11.1)
+# MODELO PADRÃO DE RELATÓRIO TRIBUTÁRIO (v11.2)
 
 > **REGRA VISUAL ABSOLUTA:**
 > O dashboard HTML abre **sempre no tema Claro** (`#F5F6F8`). O tema Escuro existe somente como opção do botão de tema. O PDF do dashboard é sempre gerado no tema Claro.
@@ -909,4 +909,4 @@ Instrução técnica:
 
 ==================================================
 
-*Modelo de Relatório v11.1*
+*Modelo de Relatório v11.2*

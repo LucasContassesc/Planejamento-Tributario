@@ -1,4 +1,4 @@
-# Planejamento Tributário v11.1 — instruções para o Claude Code
+# Planejamento Tributário v11.2 — instruções para o Claude Code
 
 Ler antes de qualquer tarefa neste repositório:
 

@@ -1,4 +1,4 @@
-# MANUAL DE CÁLCULO TRIBUTÁRIO (v11.1)
+# MANUAL DE CÁLCULO TRIBUTÁRIO (v11.2)
 ### Referência técnica — fórmulas extraídas das planilhas
 
 ---
@@ -31,7 +31,7 @@ calculadoras da Receita Federal. Ler esse arquivo em todo planejamento.
 | CBS 2027 | Alíquota de referência − 0,1 p.p. (art. 347). Padrão: 11,3% − 0,1 = **11,20%** |
 | IBS 2027 | 0,05% estadual + 0,05% municipal = **0,10%** (art. 344) |
 | ICMS e ISS | Mantidos em 2027. Reduzidos de 2029 a 2032 e extintos em 2033 |
-| IPI | Alíquota zero a partir de 2027, exceto produtos com industrialização incentivada na ZFM (art. 454). IPI informado pelo usuário só é mantido com essa condição confirmada |
+| IPI | Mantido em 2027 pela alíquota da TIPI. Zero só para os produtos com alíquota inferior a 6,5% na TIPI de 31/12/2023 que tenham sido industrializados na ZFM em 2024 ou tenham projeto aprovado pelo CAS da Suframa entre 1º/1/2022 e a publicação da LC 214, conforme a lista do Poder Executivo (art. 454, caput e § 3º). Bens de TIC ficam fora da redução (§ 2º). IPI informado pelo usuário é mantido; zerar só com o produto confirmado na lista |
 | Base da CBS e do IBS | Receita − ICMS − ISS (até 2032), sem a própria CBS/IBS (art. 12) |
 
 Alíquota de referência da CBS de 11,3%: cálculo do TCU de 28/10/2026, pendente
@@ -649,6 +649,6 @@ Regras:
 
 ---
 
-*Manual de Cálculo v11.1 — integra Lucro Real, Lucro Presumido, Simples Nacional e Simples Híbrido*
+*Manual de Cálculo v11.2 — integra Lucro Real, Lucro Presumido, Simples Nacional e Simples Híbrido*
 *Reforma tributária como regra: CBS e IBS no lugar de PIS e COFINS, Simples Híbrido e projeção 2027–2033*
 *Sem CPP patronal sobre pró-labore no Lucro Real e no Lucro Presumido*

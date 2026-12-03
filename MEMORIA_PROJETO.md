@@ -1,4 +1,4 @@
-# MEMÓRIA DO PROJETO (v11.1)
+# MEMÓRIA DO PROJETO (v11.2)
 
 *(Conteúdo derivado de conversas anteriores. Escopo limitado a este repositório.)*
 
@@ -33,6 +33,7 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 - **Sem CPP patronal sobre pró-labore no Lucro Real e no Lucro Presumido**: premissa do modelo é pró-labore não obrigatório no regime normal; encargos de 28,8% incidem só sobre a folha de empregados
 - **CBS e IBS no Lucro Presumido**: regime regular não cumulativo, iguais ao Lucro Real; a diferença entre LR e LP fica em IRPJ, adicional e CSLL
 - **Crédito de ICMS sobre combustível** só se aplica a empresa com débito de ICMS (comércio e indústria)
+- **IPI em 2027 não é zero em geral**: o art. 454 da LC 214 zera só os produtos com alíquota abaixo de 6,5% ligados à ZFM (industrializados lá em 2024 ou com projeto aprovado pela Suframa), conforme lista do Poder Executivo. Demais produtos seguem a TIPI. Correção da v11.2
 
 ## Princípios de qualidade do output
 
@@ -64,4 +65,4 @@ Análises recentes abrangeram empresas no Paraná e em Santa Catarina, com alíq
 
 ---
 
-*Memória do Projeto v11.1*
+*Memória do Projeto v11.2*

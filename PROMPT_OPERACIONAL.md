@@ -1,4 +1,4 @@
-# PROMPT OPERACIONAL — PLANEJAMENTO TRIBUTÁRIO (v11.1)
+# PROMPT OPERACIONAL — PLANEJAMENTO TRIBUTÁRIO (v11.2)
 ### Define o fluxo de execução sessão a sessão
 
 ---
@@ -182,4 +182,4 @@ Regras:
 
 ---
 
-*Prompt Operacional v11.1*
+*Prompt Operacional v11.2*

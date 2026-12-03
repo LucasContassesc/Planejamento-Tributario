@@ -1,4 +1,4 @@
-# Reforma Tributária — Método de Cálculo da CBS, do IBS e do IS (v11.1)
+# Reforma Tributária — Método de Cálculo da CBS, do IBS e do IS (v11.2)
 
 > **Fonte:** calculadoras oficiais da Receita Federal (Serpro), repositórios `calculadora-rtc-regime-regular` (release 1.7.2) e `calculadora-rtc-simples-nacional` (release 1.0.2), base de dados V0073 de 09/11/2026 (tabela de cClassTrib IT 2025.002 v1.71). Fórmulas extraídas da tabela `TRATAMENTO_TRIBUTARIO`, das regras de base de cálculo unificada e do serviço de cálculo do Simples Nacional (NT 2026.005). Fundamento legal: LC 214/2025 compilada, nos arquivos `Reforma_LC214_*`.
 
@@ -395,4 +395,4 @@ Classificações do IBS e da CBS vigentes em 01/01/2027 na base oficial (V0073).
 
 ---
 
-*Método de Cálculo da Reforma v11.1*
+*Método de Cálculo da Reforma v11.2*

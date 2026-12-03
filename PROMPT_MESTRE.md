@@ -1,4 +1,4 @@
-# PROMPT MESTRE — PLANEJAMENTO TRIBUTÁRIO (v11.1)
+# PROMPT MESTRE — PLANEJAMENTO TRIBUTÁRIO (v11.2)
 ### Carregado pelo `CLAUDE.md` na raiz do repositório
 
 ---
@@ -132,7 +132,7 @@ Estruturar a entrega conforme o Modelo de Relatório Tributário do projeto.
 | CBS (2027) | 11,20% × (1 − redução) | 11,20% × (1 − redução) | 11,20% × (1 − redução) |
 | IBS (2027) | 0,10% × (1 − redução) | 0,10% × (1 − redução) | 0,10% × (1 − redução) |
 | ICMS | Informado | Informado | 0% |
-| IPI | Zero (art. 454), salvo ZFM | 0% | 0% |
+| IPI | Alíquota informada (TIPI); zero só para produto da lista do art. 454 | 0% | 0% |
 | ISS | 0% | 0% | Informado |
 
 Base da CBS e do IBS: receita − ICMS − ISS.
@@ -325,4 +325,4 @@ Detalhamento completo de tokens, fontes e impressão no Modelo de Relatório.
 
 ---
 
-*Prompt Mestre v11.1*
+*Prompt Mestre v11.2*
